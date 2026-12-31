@@ -150,6 +150,45 @@ footer{padding:35px 8%;border-top:1px solid var(--line);color:#758075;font-size:
   <button class="auth-btn" id="authBtn">GİRİŞ / KAYIT</button>
 </header>
 
+<section id="turnuva-yonetimi" class="dark-section">
+  <div class="section-head">
+    <h2>Turnuva Merkezi</h2>
+    <span>TOURNAMENT HUB</span>
+  </div>
+
+  <div id="adminTournamentPanel" class="tournament-panel admin-only">
+    <h3>YENİ TURNUVA OLUŞTUR</h3>
+    <form id="tournamentForm" class="tournament-form">
+      <input id="tTitle" placeholder="Turnuva adı" required>
+      <input id="tMode" placeholder="Oyun modu (Squad, Duo vb.)">
+      <select id="tPlatform">
+        <option value="Xbox">Xbox</option>
+        <option value="PlayStation">PlayStation</option>
+        <option value="Cross-platform">Cross-platform</option>
+      </select>
+      <input id="tMax" type="number" min="1" placeholder="Maksimum takım" required>
+      <label>Kayıt başlangıcı
+        <input id="tRegStart" type="datetime-local">
+      </label>
+      <label>Kayıt bitişi
+        <input id="tRegEnd" type="datetime-local">
+      </label>
+      <label>Turnuva tarihi
+        <input id="tStart" type="datetime-local" required>
+      </label>
+      <input id="tPrize" placeholder="Ödül">
+      <textarea id="tDescription" placeholder="Turnuva açıklaması"></textarea>
+      <textarea id="tRules" placeholder="Turnuva kuralları"></textarea>
+      <button type="submit">TURNUVAYI OLUŞTUR</button>
+    </form>
+    <p id="tournamentMessage"></p>
+  </div>
+
+  <div id="tournamentList" class="tournament-list">
+    <p>Turnuvalar yükleniyor...</p>
+  </div>
+</section>
+
 <main>
 <div class="hero">
   <div class="hero-content">
@@ -440,6 +479,177 @@ if (db) {
   updateAuthButton();
   db.auth.onAuthStateChange(() => updateAuthButton());
 }
+  
+const tournamentList = document.getElementById("tournamentList");
+const adminPanel = document.getElementById("adminTournamentPanel");
+const tournamentMessage = document.getElementById("tournamentMessage");
+
+async function loadTournaments() {
+  if (!db) return;
+
+  const { data: { user } } = await db.auth.getUser();
+
+  if (user) {
+    const { data: isAdmin } = await db.rpc("is_site_admin");
+    adminPanel.style.display = isAdmin ? "block" : "none";
+  } else {
+    adminPanel.style.display = "none";
+  }
+
+  const { data, error } = await db
+    .from("tournaments")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    tournamentList.textContent = "Turnuvalar yüklenemedi: " + error.message;
+    return;
+  }
+
+  tournamentList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    tournamentList.textContent = "Henüz turnuva oluşturulmadı.";
+    return;
+  }
+
+  data.forEach(t => {
+    const card = document.createElement("div");
+    card.className = "tournament-item";
+
+    const title = document.createElement("h3");
+    title.textContent = t.title;
+
+    const details = document.createElement("p");
+    details.textContent =
+      `${t.platform || ""} • ${t.game_mode || ""} • ${t.status}`;
+
+    const date = document.createElement("p");
+    date.textContent = t.start_at
+      ? "Başlangıç: " + new Date(t.start_at).toLocaleString("tr-TR")
+      : "Tarih belirlenmedi";
+
+    const description = document.createElement("p");
+    description.textContent = t.description || "";
+
+    card.append(title, details, date, description);
+
+    if (userSession) {
+      const registerButton = document.createElement("button");
+      registerButton.textContent = "TAKIMIMI KAYDET";
+      registerButton.onclick = () => registerTeam(t.id);
+      card.append(registerButton);
+    }
+
+    tournamentList.append(card);
+  });
+}
+
+let userSession = false;
+
+async function registerTeam(tournamentId) {
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    alert("Önce giriş yapmalısın.");
+    return;
+  }
+
+  const { data: teams, error: teamError } = await db
+    .from("teams")
+    .select("id,name")
+    .eq("captain_id", user.id);
+
+  if (teamError) {
+    alert(teamError.message);
+    return;
+  }
+
+  if (!teams || teams.length === 0) {
+    alert("Turnuvaya kayıt yapabilmek için takım kaptanı olmalısın.");
+    return;
+  }
+
+  if (teams.length > 1) {
+    const choice = prompt(
+      "Kayıt yapılacak takımın numarasını yaz:\n" +
+      teams.map((t, i) => `${i + 1}. ${t.name}`).join("\n")
+    );
+    const index = Number(choice) - 1;
+    if (!Number.isInteger(index) || !teams[index]) return;
+    await submitTeamEntry(tournamentId, teams[index].id);
+  } else {
+    await submitTeamEntry(tournamentId, teams[0].id);
+  }
+}
+
+async function submitTeamEntry(tournamentId, teamId) {
+  const { error } = await db.from("tournament_entries").insert({
+    tournament_id: tournamentId,
+    team_id: teamId,
+    status: "pending"
+  });
+
+  if (error) {
+    alert("Kayıt yapılamadı: " + error.message);
+    return;
+  }
+
+  alert("Takım başvurun alındı. Admin onayı bekleniyor.");
+}
+
+document.getElementById("tournamentForm").onsubmit = async e => {
+  e.preventDefault();
+
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) return;
+
+  const { data: isAdmin, error: adminError } =
+    await db.rpc("is_site_admin");
+
+  if (adminError || !isAdmin) {
+    alert("Bu işlem için admin yetkisi gerekiyor.");
+    return;
+  }
+
+  const value = id => document.getElementById(id).value;
+
+  const { error } = await db.from("tournaments").insert({
+    title: value("tTitle"),
+    game_mode: value("tMode"),
+    platform: value("tPlatform"),
+    max_teams: Number(value("tMax")),
+    registration_start_at: value("tRegStart") || null,
+    registration_end_at: value("tRegEnd") || null,
+    start_at: value("tStart"),
+    prize: value("tPrize"),
+    description: value("tDescription"),
+    rules: value("tRules"),
+    status: "open"
+  });
+
+  if (error) {
+    tournamentMessage.textContent = "Hata: " + error.message;
+    return;
+  }
+
+  tournamentMessage.textContent = "Turnuva oluşturuldu!";
+  e.target.reset();
+  loadTournaments();
+};
+
+async function refreshTournamentSession() {
+  if (!db) return;
+  const { data } = await db.auth.getSession();
+  userSession = !!data.session;
+  await loadTournaments();
+}
+
+if (db) {
+  refreshTournamentSession();
+  db.auth.onAuthStateChange(() => refreshTournamentSession());
+}
+
 </script>
 </body>
 </html>
