@@ -1,151 +1,316 @@
-```html
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PUBG CONSOLE | Console Esports</title>
+<title>PUBG CONSOLE | Competitive Gaming</title>
 <style>
+:root {
+  --bg:#090c0a;
+  --panel:#121713;
+  --panel2:#181f19;
+  --line:#29332a;
+  --green:#c5ff36;
+  --muted:#929b91;
+  --white:#f4f7f1;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d0c;color:#f3f4f3;font-family:Arial,sans-serif}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252a27}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#c5ff36}
-nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
-nav a:hover{color:#c5ff36}
-.hero{padding:110px 8%;background:linear-gradient(90deg,#0b0d0c 35%,#151b13);min-height:440px}
-.tag{color:#c5ff36;font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:58px;max-width:650px;margin:20px 0;line-height:1.05}
-h1 span{color:#c5ff36}
-.hero p{color:#999;line-height:1.7;max-width:500px}
-.btn{display:inline-block;margin-top:28px;background:#c5ff36;color:#111;padding:15px 25px;text-decoration:none;font-weight:bold}
-section{padding:65px 8%}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.section-title h2{font-size:25px}
-.section-title span{color:#c5ff36;font-size:12px;letter-spacing:2px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button,a{cursor:pointer}
+header{
+  min-height:76px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  background:#0b0f0c;position:sticky;top:0;z-index:20;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--green)}
+.logo span{color:white}
+nav{display:flex;align-items:center;gap:25px}
+nav a{color:#aeb5ac;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--green)}
+.auth-btn,.primary{
+  background:var(--green);color:#10140d;border:0;padding:13px 19px;
+  font-size:12px;font-weight:900;letter-spacing:1px;
+}
+.auth-btn:hover,.primary:hover{background:#d5ff72}
+.hero{
+  min-height:540px;padding:110px 8%;display:flex;align-items:center;
+  background:radial-gradient(ellipse at 85% 40%,#28351b 0%,transparent 45%),
+  linear-gradient(110deg,#0b0f0c,#111911);
+}
+.hero-content{max-width:720px}
+.tag{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:23px 0}
+h1 span{color:var(--green)}
+.hero p{color:var(--muted);line-height:1.8;max-width:520px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.secondary{
+  display:inline-block;padding:13px 19px;border:1px solid #526047;
+  color:white;text-decoration:none;font-size:12px;font-weight:bold;
+}
+.platforms{display:flex;gap:12px;margin-top:35px;flex-wrap:wrap}
+.platform{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;
+  border:1px solid var(--line);background:#101610;color:#ddd;
+  font-size:12px;font-weight:bold;
+}
+.platform-mark{font-size:20px;color:var(--green);font-weight:900}
+section{padding:75px 8%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.section-head h2{font-size:26px}
+.section-head span{font-size:10px;color:var(--green);letter-spacing:2px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#151917;border:1px solid #252b27;padding:27px;min-height:150px}
-.card small{color:#c5ff36;letter-spacing:1px}
-.card h3{margin:17px 0 10px}
-.card p{color:#888;font-size:14px;line-height:1.6}
-footer{padding:30px 8%;border-top:1px solid #252a27;color:#777;font-size:12px}
-@media(max-width:700px){header{padding:0 5%}nav a{margin-left:10px;font-size:11px}h1{font-size:39px}.hero{padding:80px 6%}.cards{grid-template-columns:1fr}section{padding:45px 6%}}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:27px;min-height:190px;transition:.2s;
+}
+.card:hover{border-color:#8eae43;transform:translateY(-3px)}
+.card-icon{font-size:25px;color:var(--green)}
+.card small{display:block;color:var(--green);font-size:10px;letter-spacing:2px;margin-top:20px}
+.card h3{font-size:18px;margin:12px 0}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.dark-section{background:#0e130f;border-top:1px solid #1e281f;border-bottom:1px solid #1e281f}
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info-box{padding:30px;background:var(--panel);border:1px solid var(--line)}
+.info-box h3{margin-bottom:12px}
+.info-box p{color:var(--muted);font-size:13px;line-height:1.8}
+footer{padding:35px 8%;border-top:1px solid var(--line);color:#758075;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#authModal{
+  display:none;position:fixed;inset:0;background:#000d;z-index:100;
+  align-items:center;justify-content:center;padding:18px;
+}
+#authBox{
+  background:#121813;border:1px solid #394532;padding:30px;
+  width:100%;max-width:440px;max-height:90vh;overflow:auto;
+  box-shadow:0 20px 80px #000;
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.modal-top h2{font-size:21px;color:var(--green)}
+#closeAuth{background:none;color:#aaa;border:0;font-size:20px}
+#authBox label{display:block;font-size:11px;color:#aeb8a9;margin:15px 0 7px}
+#authBox input,#authBox select{
+  display:block;width:100%;padding:14px;background:#090d0a;
+  color:white;border:1px solid #344033;outline:none;
+}
+#authBox input:focus,#authBox select:focus{border-color:var(--green)}
+.platform-select{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.platform-option{
+  background:#0b100c;border:1px solid #354132;color:white;padding:13px;
+  cursor:pointer;text-align:center;
+}
+.platform-option.active{border-color:var(--green);background:#1b2813;color:var(--green)}
+.platform-option strong{display:block;font-size:19px;margin-bottom:5px}
+#submitAuth{width:100%;margin-top:22px}
+#switchAuth{
+  background:none;border:0;color:var(--green);margin-top:18px;
+  font-size:12px;width:100%;
+}
+#authMessage{color:var(--green);font-size:13px;line-height:1.6;margin-top:15px}
+#authMessage.error{color:#ff8585}
+@media(max-width:800px){
+  header{padding:15px 5%;flex-wrap:wrap;gap:15px}
+  nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
+  nav a{white-space:nowrap}
+  .auth-btn{margin-left:auto}
+  .hero{padding:80px 6%;min-height:470px}
+  section{padding:55px 6%}
+  .cards{grid-template-columns:1fr}
+  .info-row{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">PUBG CONSOLE</div>
-<nav>
-<a href="#turnuvalar">Turnuvalar</a>
-<a href="#takimlar">Takımlar</a>
-<a href="#oyuncular">Oyuncular</a>
-<a href="#siralama">Sıralama</a>
-</nav>
+  <div class="logo">PUBG <span>CONSOLE</span></div>
+  <nav>
+    <a href="#turnuvalar">Turnuvalar</a>
+    <a href="#takimlar">Takımlar</a>
+    <a href="#oyuncular">Oyuncular</a>
+    <a href="#siralama">Sıralama</a>
+  </nav>
+  <button class="auth-btn" id="authBtn">GİRİŞ / KAYIT</button>
 </header>
+
+<main>
 <div class="hero">
-<div class="tag">CONSOLE • XBOX • PLAYSTATION</div>
-<h1>SAHAYA ÇIK.<br><span>KENDİNİ GÖSTER.</span></h1>
-<p>Konsol PUBG topluluğunun rekabet merkezi. Takımını kur, turnuvalara katıl ve sıralamada yerini al.</p>
-<a class="btn" href="#turnuvalar">TURNUVALARI KEŞFET</a>
+  <div class="hero-content">
+    <div class="tag">THE CONSOLE PUBG COMMUNITY</div>
+    <h1>REKABETİN<br><span>YENİ MERKEZİ.</span></h1>
+    <p>
+      Konsol PUBG oyuncularının buluşma noktası.
+      Takımını oluştur, oyuncuları keşfet, turnuvalara katıl
+      ve rekabette kendi yerini al.
+    </p>
+    <div class="hero-actions">
+      <a class="primary" href="#turnuvalar" style="text-decoration:none">TURNUVALARI KEŞFET</a>
+      <a class="secondary" href="#oyuncular">OYUNCULARI KEŞFET</a>
+    </div>
+    <div class="platforms">
+      <div class="platform"><span class="platform-mark">X</span> XBOX</div>
+      <div class="platform"><span class="platform-mark">PS</span> PLAYSTATION</div>
+    </div>
+  </div>
 </div>
+
 <section id="turnuvalar">
-<div class="section-title"><h2>Turnuvalar</h2><span>REKABET BAŞLIYOR</span></div>
-<div class="cards">
-<div class="card"><small>YAKINDA</small><h3>Turnuvalar burada</h3><p>Yeni turnuvalar yayınlandığında buradan takip edebilirsin.</p></div>
-<div class="card"><small>TOPLULUK</small><h3>Takımını oluştur</h3><p>Oyuncularını bul, kadronu kur ve mücadeleye hazırlan.</p></div>
-<div class="card"><small>REKABET</small><h3>Sıralamada yüksel</h3><p>Turnuva sonuçları ve puanlar burada yer alacak.</p></div>
-</div>
+  <div class="section-head">
+    <h2>Turnuvalar</h2><span>COMPETE & WIN</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">◈</div>
+      <small>TOURNAMENTS</small>
+      <h3>Turnuvalara katıl</h3>
+      <p>Yayınlanan turnuvaları keşfet ve takımınla mücadeleye hazırlan.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⌘</div>
+      <small>YOUR TEAM</small>
+      <h3>Kendi takımını kur</h3>
+      <p>Oyuncularını bir araya getir, kadronu oluştur ve başvurularını yönet.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">♛</div>
+      <small>LEADERBOARD</small>
+      <h3>Zirveye yüksel</h3>
+      <p>Turnuva performansını göster ve sıralamada yerini al.</p>
+    </div>
+  </div>
 </section>
-<section id="takimlar">
-<div class="section-title"><h2>Takımlar</h2><span>TOPLULUĞUNU BUL</span></div>
-<p style="color:#888">Takım profilleri ve kadrolar yakında burada.</p>
+
+<section class="dark-section" id="takimlar">
+  <div class="section-head">
+    <h2>Takımlar</h2><span>FIND YOUR SQUAD</span>
+  </div>
+  <div class="info-row">
+    <div class="info-box">
+      <h3>Takımını oluştur</h3>
+      <p>Kendi takım profilini oluştur, oyuncularını davet et ve kadronu yönet.</p>
+    </div>
+    <div class="info-box">
+      <h3>Yeni takım arkadaşları bul</h3>
+      <p>Farklı takımları ve oyuncuları keşfet. Rekabete birlikte hazırlan.</p>
+    </div>
+  </div>
 </section>
+
 <section id="oyuncular">
-<div class="section-title"><h2>Oyuncular</h2><span>OYUNCULARI KEŞFET</span></div>
-<p style="color:#888">Oyuncu profilleri ve serbest oyuncu arama alanı yakında burada.</p>
+  <div class="section-head">
+    <h2>Oyuncular</h2><span>DISCOVER PLAYERS</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">◎</div>
+      <small>PLAYER PROFILES</small>
+      <h3>Oyuncu profilleri</h3>
+      <p>Oyuncuların platformlarını ve PUBG kullanıcı adlarını keşfet.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⌕</div>
+      <small>FREE AGENTS</small>
+      <h3>Serbest oyuncular</h3>
+      <p>Takım arayan oyuncuları bul ve kadron için yeni isimler keşfet.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✦</div>
+      <small>COMMUNITY</small>
+      <h3>Topluluğa katıl</h3>
+      <p>Hesabını oluştur ve PUBG Console topluluğunun bir parçası ol.</p>
+    </div>
+  </div>
 </section>
-<section id="siralama">
-<div class="section-title"><h2>Sıralama</h2><span>ZİRVEYE OYNA</span></div>
-<p style="color:#888">Turnuva puan tablosu yakında burada.</p>
+
+<section class="dark-section" id="siralama">
+  <div class="section-head">
+    <h2>Sıralama</h2><span>THE BEST OF THE BEST</span>
+  </div>
+  <div class="info-box">
+    <h3>Rekabet burada başlıyor.</h3>
+    <p>Turnuva sonuçları, takım puanları ve oyuncu istatistikleri bu alanda yayınlanacak.</p>
+  </div>
 </section>
-<footer>PUBG CONSOLE © 2026 — Bağımsız konsol oyuncu topluluğu.</footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-  <style>
-#authBtn {
-  background:#c5ff36;color:#111;border:0;padding:11px 18px;
-  font-weight:bold;cursor:pointer;margin-left:20px;
-}
-#authModal {
-  display:none;position:fixed;inset:0;background:#000c;
-  z-index:9999;align-items:center;justify-content:center;padding:20px;
-}
-#authBox {
-  background:#151917;border:1px solid #394332;padding:30px;
-  width:100%;max-width:420px;position:relative;
-}
-#authBox h2 {color:#c5ff36;margin-bottom:20px}
-#authBox input,#authBox select {
-  display:block;width:100%;padding:13px;margin:10px 0;
-  background:#0b0d0c;color:white;border:1px solid #394332;
-}
-#authBox button {
-  padding:12px;background:#c5ff36;color:#111;border:0;
-  font-weight:bold;cursor:pointer;margin-top:10px;
-}
-#authBox .switch {
-  background:transparent;color:#c5ff36;margin-left:10px;
-}
-#authMessage {color:#c5ff36;margin-top:15px;font-size:14px}
-#closeAuth {float:right;background:transparent!important;color:white!important}
-</style>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong style="color:var(--green)">PUBG CONSOLE</strong><br><br>Bağımsız konsol oyuncu topluluğu.</div>
+    <div>© 2026 PUBG CONSOLE. Tüm hakları saklıdır.</div>
+  </div>
+</footer>
 
 <div id="authModal">
   <div id="authBox">
-    <button id="closeAuth">KAPAT ✕</button>
-    <h2 id="authTitle">HESABINA GİRİŞ YAP</h2>
-
+    <div class="modal-top">
+      <h2 id="authTitle">HESABINA GİRİŞ YAP</h2>
+      <button id="closeAuth">✕</button>
+    </div>
     <form id="authForm">
       <div id="registerFields" style="display:none">
-        <input id="nickname" placeholder="Oyuncu adın" maxlength="30">
-        <select id="platform">
-          <option value="Xbox">Xbox</option>
-          <option value="PlayStation">PlayStation</option>
-        </select>
-        <input id="gameId" placeholder="PUBG oyun içi adın">
+        <label>OYUNCU PROFİL ADI</label>
+        <input id="nickname" placeholder="Profilinde görünecek ad" maxlength="30">
+        <label>PLATFORMUN</label>
+        <div class="platform-select">
+          <button type="button" class="platform-option active" data-platform="Xbox">
+            <strong> X </strong>XBOX
+          </button>
+          <button type="button" class="platform-option" data-platform="PlayStation">
+            <strong>PS</strong>PLAYSTATION
+          </button>
+        </div>
+        <label>PUBG OYUN İÇİ ADIN</label>
+        <input id="gameId" placeholder="PUBG kullanıcı adın" maxlength="40">
       </div>
-
-      <input id="email" type="email" placeholder="E-posta adresin" required>
-      <input id="password" type="password" placeholder="Şifren" minlength="6" required>
-
-      <button id="submitAuth" type="submit">GİRİŞ YAP</button>
+      <label>E-POSTA ADRESİ</label>
+      <input id="email" type="email" placeholder="ornek@gmail.com" autocomplete="email" required>
+      <label>ŞİFRE</label>
+      <input id="password" type="password" placeholder="Şifren" minlength="6" autocomplete="current-password" required>
+      <button class="primary" id="submitAuth" type="submit">GİRİŞ YAP</button>
     </form>
-
-    <button class="switch" id="switchAuth">Hesabın yok mu? Kayıt ol</button>
+    <button id="switchAuth">Hesabın yok mu? Kayıt ol</button>
     <p id="authMessage"></p>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script>
-const db = window.supabase.createClient(
-  window.SUPABASE_CONFIG.url,
-  window.SUPABASE_CONFIG.anonKey
-);
+const modal = document.getElementById("authModal");
+const authButton = document.getElementById("authBtn");
+const message = document.getElementById("authMessage");
+const form = document.getElementById("authForm");
 
 let registerMode = false;
+let selectedPlatform = "Xbox";
+let db = null;
 
-const modal = document.getElementById("authModal");
-const message = document.getElementById("authMessage");
+function showMessage(text, error=false) {
+  message.textContent = text;
+  message.classList.toggle("error", error);
+}
 
-const authButton = document.createElement("button");
-authButton.id = "authBtn";
-authButton.textContent = "GİRİŞ / KAYIT";
-document.querySelector("header nav").appendChild(authButton);
+if (window.supabase && window.SUPABASE_CONFIG &&
+    window.SUPABASE_CONFIG.url && window.SUPABASE_CONFIG.anonKey) {
+  db = window.supabase.createClient(
+    window.SUPABASE_CONFIG.url,
+    window.SUPABASE_CONFIG.anonKey
+  );
+} else {
+  authButton.textContent = "BAĞLANTI HATASI";
+}
 
 authButton.onclick = async () => {
+  if (!db) {
+    alert("Supabase bağlantısı bulunamadı. Lütfen daha sonra tekrar dene.");
+    return;
+  }
   const { data } = await db.auth.getSession();
   if (data.session) {
-    await db.auth.signOut();
-    authButton.textContent = "GİRİŞ / KAYIT";
+    const { error } = await db.auth.signOut();
+    if (error) showMessage(error.message, true);
   } else {
     modal.style.display = "flex";
   }
@@ -153,8 +318,12 @@ authButton.onclick = async () => {
 
 document.getElementById("closeAuth").onclick = () => {
   modal.style.display = "none";
-  message.textContent = "";
+  showMessage("");
 };
+
+modal.addEventListener("click", e => {
+  if (e.target === modal) modal.style.display = "none";
+});
 
 document.getElementById("switchAuth").onclick = () => {
   registerMode = !registerMode;
@@ -166,68 +335,96 @@ document.getElementById("switchAuth").onclick = () => {
     registerMode ? "KAYIT OL" : "GİRİŞ YAP";
   document.getElementById("switchAuth").textContent =
     registerMode ? "Zaten hesabın var mı? Giriş yap" : "Hesabın yok mu? Kayıt ol";
-  message.textContent = "";
+  document.getElementById("password").autocomplete =
+    registerMode ? "new-password" : "current-password";
+  showMessage("");
 };
 
-document.getElementById("authForm").onsubmit = async (e) => {
+document.querySelectorAll(".platform-option").forEach(button => {
+  button.onclick = () => {
+    selectedPlatform = button.dataset.platform;
+    document.querySelectorAll(".platform-option").forEach(b =>
+      b.classList.toggle("active", b === button)
+    );
+  };
+});
+
+form.onsubmit = async e => {
   e.preventDefault();
-  message.textContent = "İşlem yapılıyor...";
+  if (!db) {
+    showMessage("Supabase bağlantısı kurulamadı.", true);
+    return;
+  }
+
+  const submit = document.getElementById("submitAuth");
+  submit.disabled = true;
+  submit.textContent = "İŞLEM YAPILIYOR...";
+  showMessage("");
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  let result;
+  try {
+    let result;
 
-  if (registerMode) {
-    const nickname = document.getElementById("nickname").value.trim();
-    const platform = document.getElementById("platform").value;
-    const gameId = document.getElementById("gameId").value.trim();
+    if (registerMode) {
+      const nickname = document.getElementById("nickname").value.trim();
+      const gameId = document.getElementById("gameId").value.trim();
 
-    if (!nickname || !gameId) {
-      message.textContent = "Lütfen tüm oyuncu bilgilerini doldur.";
-      return;
-    }
-
-    result = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          nickname: nickname,
-          platform: platform,
-          game_id: gameId
-        }
+      if (!nickname || !gameId) {
+        showMessage("Lütfen profil adını ve PUBG oyun içi adını doldur.", true);
+        return;
       }
-    });
 
-    if (!result.error) {
-      message.textContent = result.data.session
-        ? "Hesabın oluşturuldu! Giriş yaptın."
-        : "Kayıt başarılı! E-postana gelen onay bağlantısını kontrol et.";
+      result = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            nickname,
+            platform: selectedPlatform,
+            game_id: gameId
+          }
+        }
+      });
+
+      if (result.error) throw result.error;
+
+      if (result.data.session) {
+        showMessage("Hesabın oluşturuldu! Giriş yaptın.");
+      } else {
+        showMessage("Kayıt başarılı! E-postana gelen doğrulama bağlantısına tıkla.");
+      }
+    } else {
+      result = await db.auth.signInWithPassword({ email, password });
+      if (result.error) throw result.error;
+      showMessage("Giriş başarılı! Hoş geldin.");
     }
-  } else {
-    result = await db.auth.signInWithPassword({ email, password });
 
-    if (!result.error) {
-      message.textContent = "Giriş başarılı! Hoş geldin.";
+    if (result.data.session) {
+      setTimeout(() => {
+        modal.style.display = "none";
+        showMessage("");
+      }, 1500);
     }
-  }
-
-  if (result.error) {
-    message.textContent = "Hata: " + result.error.message;
-    return;
-  }
-
-  if (result.data.session) {
-    authButton.textContent = "ÇIKIŞ YAP";
-    setTimeout(() => modal.style.display = "none", 1800);
+  } catch (error) {
+    showMessage("Hata: " + (error.message || "İşlem tamamlanamadı."), true);
+  } finally {
+    submit.disabled = false;
+    submit.textContent = registerMode ? "KAYIT OL" : "GİRİŞ YAP";
   }
 };
 
-db.auth.onAuthStateChange((event, session) => {
-  authButton.textContent = session ? "ÇIKIŞ YAP" : "GİRİŞ / KAYIT";
-});
+async function updateAuthButton() {
+  if (!db) return;
+  const { data } = await db.auth.getSession();
+  authButton.textContent = data.session ? "ÇIKIŞ YAP" : "GİRİŞ / KAYIT";
+}
+
+if (db) {
+  updateAuthButton();
+  db.auth.onAuthStateChange(() => updateAuthButton());
+}
 </script>
 </body>
 </html>
-```
