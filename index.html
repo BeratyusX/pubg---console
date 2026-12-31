@@ -5,6 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PUBG CONSOLE | Competitive Gaming</title>
+  
+.tournament-panel{padding:28px;background:#121713;border:1px solid #29332a;margin-top:25px}
+.tournament-panel h3{margin-bottom:20px;color:#c5ff36}
+.tournament-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.tournament-form input,.tournament-form select,.tournament-form textarea{width:100%;padding:13px;background:#090c0a;color:white;border:1px solid #344033}
+.tournament-form textarea{grid-column:1/-1;min-height:100px}
+.tournament-form button{grid-column:1/-1;padding:14px;background:#c5ff36;border:0;font-weight:bold;cursor:pointer}
+.tournament-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:25px}
+.tournament-item{background:#121713;border:1px solid #29332a;padding:20px}
+.tournament-item h3{color:#c5ff36;margin-bottom:10px}
+.tournament-item p{color:#929b91;font-size:13px;margin:7px 0}
+.tournament-item button{padding:9px 13px;margin:8px 5px 0 0;border:0;cursor:pointer}
+.admin-only{display:none}
+@media(max-width:650px){.tournament-form{grid-template-columns:1fr}.tournament-form textarea,.tournament-form button{grid-column:auto}}
+
 <style>
 :root {
   --bg:#090c0a;
