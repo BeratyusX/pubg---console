@@ -4,416 +4,1084 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0c">
 <title>PUBG CONSOLE | Competitive Gaming</title>
-  
-.tournament-panel{padding:28px;background:#121713;border:1px solid #29332a;margin-top:25px}
-.tournament-panel h3{margin-bottom:20px;color:#c5ff36}
-.tournament-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.tournament-form input,.tournament-form select,.tournament-form textarea{width:100%;padding:13px;background:#090c0a;color:white;border:1px solid #344033}
-.tournament-form textarea{grid-column:1/-1;min-height:100px}
-.tournament-form button{grid-column:1/-1;padding:14px;background:#c5ff36;border:0;font-weight:bold;cursor:pointer}
-.tournament-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:25px}
-.tournament-item{background:#121713;border:1px solid #29332a;padding:20px}
-.tournament-item h3{color:#c5ff36;margin-bottom:10px}
-.tournament-item p{color:#929b91;font-size:13px;margin:7px 0}
-.tournament-item button{padding:9px 13px;margin:8px 5px 0 0;border:0;cursor:pointer}
-.admin-only{display:none}
-@media(max-width:650px){.tournament-form{grid-template-columns:1fr}.tournament-form textarea,.tournament-form button{grid-column:auto}}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#090c0a;
-  --panel:#121713;
-  --panel2:#181f19;
-  --line:#29332a;
-  --green:#c5ff36;
-  --muted:#929b91;
-  --white:#f4f7f1;
+:root{
+  --bg:#090a0c;
+  --bg2:#0e1013;
+  --panel:#121519;
+  --panel2:#181c21;
+  --line:#282d34;
+  --line2:#383e47;
+  --white:#f2f3f5;
+  --muted:#9299a3;
+  --muted2:#626a75;
+  --accent:#d9dde3;
+  --success:#aeb8b0;
+  --danger:#e17c7c;
+  --radius:5px;
+  --max:1240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-button,input,select{font:inherit}
-button,a{cursor:pointer}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.5;
+}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+::selection{background:#737b86;color:#fff}
+
+/* HEADER */
 header{
-  min-height:76px;padding:0 7%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--line);
-  background:#0b0f0c;position:sticky;top:0;z-index:20;
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(9,10,12,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
 }
-.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--green)}
-.logo span{color:white}
-nav{display:flex;align-items:center;gap:25px}
-nav a{color:#aeb5ac;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--green)}
-.auth-btn,.primary{
-  background:var(--green);color:#10140d;border:0;padding:13px 19px;
-  font-size:12px;font-weight:900;letter-spacing:1px;
+.header-inner{
+  max-width:var(--max);
+  height:100%;
+  margin:auto;
+  padding:0 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
 }
-.auth-btn:hover,.primary:hover{background:#d5ff72}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  font-size:19px;
+  white-space:nowrap;
+}
+.logo-mark{
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border:1px solid #737b86;
+  color:white;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:24px;
+  font-weight:900;
+}
+.logo span{color:#9299a3}
+nav{display:flex;align-items:center;gap:28px}
+nav a{
+  color:#a0a6af;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.5px;
+  transition:.2s;
+}
+nav a:hover{color:white}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  margin-right:10px;
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#9ba69d;
+  box-shadow:0 0 10px #9ba69d66;
+}
+.btn{
+  border:1px solid var(--line2);
+  background:transparent;
+  color:white;
+  padding:12px 18px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.2s;
+}
+.btn:hover{background:#252a31;border-color:#737b86}
+.btn-light{
+  background:#e5e7eb;
+  border-color:#e5e7eb;
+  color:#101216;
+}
+.btn-light:hover{background:white;border-color:white}
+.btn-small{padding:9px 13px;font-size:10px}
+
+/* HERO */
 .hero{
-  min-height:540px;padding:110px 8%;display:flex;align-items:center;
-  background:radial-gradient(ellipse at 85% 40%,#28351b 0%,transparent 45%),
-  linear-gradient(110deg,#0b0f0c,#111911);
+  min-height:610px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 75% 45%,#363d4838 0%,transparent 40%),
+    linear-gradient(100deg,#0b0d10 0%,#11151a 58%,#0a0c0f 100%);
 }
-.hero-content{max-width:720px}
-.tag{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:23px 0}
-h1 span{color:var(--green)}
-.hero p{color:var(--muted);line-height:1.8;max-width:520px;font-size:15px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.secondary{
-  display:inline-block;padding:13px 19px;border:1px solid #526047;
-  color:white;text-decoration:none;font-size:12px;font-weight:bold;
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(90deg,black,transparent 90%);
 }
-.platforms{display:flex;gap:12px;margin-top:35px;flex-wrap:wrap}
-.platform{
-  display:flex;align-items:center;gap:10px;padding:12px 16px;
-  border:1px solid var(--line);background:#101610;color:#ddd;
-  font-size:12px;font-weight:bold;
+.hero:after{
+  content:"PUBG";
+  position:absolute;
+  right:3%;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:clamp(180px,29vw,420px);
+  font-weight:900;
+  letter-spacing:-15px;
+  color:#ffffff08;
+  pointer-events:none;
 }
-.platform-mark{font-size:20px;color:var(--green);font-weight:900}
-section{padding:75px 8%}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.section-head h2{font-size:26px}
-.section-head span{font-size:10px;color:var(--green);letter-spacing:2px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  padding:27px;min-height:190px;transition:.2s;
+.hero-inner{
+  width:100%;
+  max-width:var(--max);
+  padding:100px 25px;
+  margin:auto;
+  position:relative;
+  z-index:2;
 }
-.card:hover{border-color:#8eae43;transform:translateY(-3px)}
-.card-icon{font-size:25px;color:var(--green)}
-.card small{display:block;color:var(--green);font-size:10px;letter-spacing:2px;margin-top:20px}
-.card h3{font-size:18px;margin:12px 0}
-.card p{color:var(--muted);font-size:13px;line-height:1.7}
-.dark-section{background:#0e130f;border-top:1px solid #1e281f;border-bottom:1px solid #1e281f}
-.info-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.info-box{padding:30px;background:var(--panel);border:1px solid var(--line)}
-.info-box h3{margin-bottom:12px}
-.info-box p{color:var(--muted);font-size:13px;line-height:1.8}
-footer{padding:35px 8%;border-top:1px solid var(--line);color:#758075;font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-content{max-width:700px}
+.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#b4bbc4;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+.eyebrow:before{
+  content:"";
+  height:1px;
+  width:35px;
+  background:#aeb5bf;
+}
+.hero h1{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:clamp(65px,9vw,112px);
+  line-height:.88;
+  letter-spacing:-2px;
+  font-weight:900;
+  margin:27px 0;
+  text-transform:uppercase;
+}
+.hero h1 span{
+  display:block;
+  color:#969da7;
+}
+.hero-description{
+  max-width:510px;
+  color:#a1a8b2;
+  font-size:14px;
+  line-height:1.9;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-platforms{
+  display:flex;
+  gap:10px;
+  margin-top:45px;
+  flex-wrap:wrap;
+}
+.platform-chip{
+  border:1px solid #353b44;
+  background:#11151a;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#d2d6dc;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.platform-icon{
+  width:22px;height:22px;
+  display:grid;place-items:center;
+  border:1px solid #59616d;
+  color:white;
+  font-size:10px;
+  font-weight:900;
+}
+
+/* COMMON SECTIONS */
+.container{max-width:var(--max);margin:auto;padding:0 25px}
+.section{padding:85px 0}
+.section-dark{
+  background:#0d0f12;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+  margin-bottom:30px;
+}
+.section-kicker{
+  color:#929aa5;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.section-heading h2{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:42px;
+  line-height:1;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.section-heading p{
+  color:var(--muted);
+  font-size:12px;
+  max-width:390px;
+  text-align:right;
+}
+.section-link{
+  color:#d0d4da;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  border-bottom:1px solid #626a75;
+  padding-bottom:5px;
+}
+
+/* FEATURE STRIP */
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.feature-card{
+  min-height:190px;
+  padding:25px;
+  background:linear-gradient(145deg,#171b20,#101317);
+  border:1px solid var(--line);
+  transition:.25s;
+}
+.feature-card:hover{
+  border-color:#646d79;
+  transform:translateY(-4px);
+}
+.feature-number{
+  color:#69717c;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:30px;
+  font-weight:800;
+}
+.feature-card h3{font-size:16px;margin:18px 0 8px}
+.feature-card p{color:var(--muted);font-size:12px;line-height:1.8}
+
+/* TOURNAMENTS */
+.tournament-panel{
+  background:#121519;
+  border:1px solid var(--line);
+  padding:25px;
+  margin-bottom:25px;
+}
+.admin-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+.admin-heading h3{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:25px;
+  letter-spacing:1px;
+}
+.admin-label{
+  color:#b9c0c9;
+  border:1px solid #454d58;
+  padding:6px 10px;
+  font-size:9px;
+  letter-spacing:1px;
+  font-weight:800;
+}
+.tournament-form{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{
+  color:#a4abb5;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.8px;
+}
+.tournament-form input,
+.tournament-form select,
+.tournament-form textarea{
+  width:100%;
+  min-width:0;
+  padding:13px 14px;
+  color:white;
+  background:#0a0c0f;
+  border:1px solid #343a43;
+  border-radius:2px;
+  outline:none;
+  font-size:12px;
+}
+.tournament-form input:focus,
+.tournament-form select:focus,
+.tournament-form textarea:focus{border-color:#aeb5bf}
+.tournament-form textarea{min-height:95px;resize:vertical}
+.tournament-form button{grid-column:1/-1}
+#tournamentMessage{font-size:12px;color:#cbd1d8;margin-top:14px}
+.tournament-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.tournament-item{
+  position:relative;
+  overflow:hidden;
+  min-height:225px;
+  display:flex;
+  flex-direction:column;
+  padding:23px;
+  background:linear-gradient(145deg,#171b20,#101317);
+  border:1px solid var(--line);
+  transition:.2s;
+}
+.tournament-item:hover{border-color:#66707c}
+.tournament-topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:23px;
+}
+.tournament-tag{
+  color:#c2c8d0;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+.tournament-status{
+  padding:5px 8px;
+  border:1px solid #4a525e;
+  color:#d1d5dc;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+.tournament-item h3{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:27px;
+  line-height:1.1;
+  margin-bottom:12px;
+  text-transform:uppercase;
+}
+.tournament-item p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:4px 0;
+}
+.tournament-item .tournament-description{
+  margin-top:12px;
+  margin-bottom:17px;
+}
+.tournament-item button{margin-top:auto;align-self:flex-start}
+.empty-state{
+  grid-column:1/-1;
+  padding:45px 20px;
+  text-align:center;
+  background:#111418;
+  border:1px dashed #343a43;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* TEAM / PLAYER CARDS */
+.showcase-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.showcase-card{
+  background:#121519;
+  border:1px solid var(--line);
+  padding:25px;
+  min-height:190px;
+  transition:.2s;
+}
+.showcase-card:hover{border-color:#646d79}
+.showcase-icon{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border:1px solid #424a55;
+  color:#d4d8df;
+  font-size:17px;
+  margin-bottom:23px;
+}
+.showcase-card h3{font-size:15px;margin-bottom:8px}
+.showcase-card p{color:var(--muted);font-size:12px;line-height:1.8}
+.showcase-label{
+  display:block;
+  color:#818a96;
+  font-size:9px;
+  letter-spacing:1.7px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+/* RANKING */
+.ranking-placeholder{
+  border:1px solid var(--line);
+  background:linear-gradient(110deg,#171b20,#101317);
+  padding:35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+.ranking-placeholder h3{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:32px;
+  text-transform:uppercase;
+}
+.ranking-placeholder p{color:var(--muted);font-size:12px;margin-top:8px}
+.ranking-symbol{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:65px;
+  color:#555e69;
+  font-weight:900;
+}
+
+/* FOOTER */
+footer{
+  background:#08090b;
+  border-top:1px solid var(--line);
+  padding:35px 0;
+}
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.footer-brand{font-weight:900;letter-spacing:1.5px;font-size:14px}
+.footer-brand span{color:#858d98}
+.footer-note{color:#717984;font-size:10px;line-height:1.8}
+
+/* AUTH MODAL */
 #authModal{
-  display:none;position:fixed;inset:0;background:#000d;z-index:100;
-  align-items:center;justify-content:center;padding:18px;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#000d;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
 }
 #authBox{
-  background:#121813;border:1px solid #394532;padding:30px;
-  width:100%;max-width:440px;max-height:90vh;overflow:auto;
-  box-shadow:0 20px 80px #000;
+  width:100%;
+  max-width:440px;
+  max-height:90vh;
+  overflow:auto;
+  padding:30px;
+  background:#121519;
+  border:1px solid #454d58;
+  box-shadow:0 25px 90px #000;
 }
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.modal-top h2{font-size:21px;color:var(--green)}
-#closeAuth{background:none;color:#aaa;border:0;font-size:20px}
-#authBox label{display:block;font-size:11px;color:#aeb8a9;margin:15px 0 7px}
-#authBox input,#authBox select{
-  display:block;width:100%;padding:14px;background:#090d0a;
-  color:white;border:1px solid #344033;outline:none;
+.modal-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:25px;
 }
-#authBox input:focus,#authBox select:focus{border-color:var(--green)}
-.platform-select{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.modal-top h2{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:28px;
+  letter-spacing:1px;
+}
+#closeAuth{
+  border:0;background:none;color:#aeb5bf;font-size:20px;
+}
+#authBox label{
+  display:block;
+  color:#aeb5bf;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:15px 0 7px;
+}
+#authBox input{
+  width:100%;
+  padding:13px;
+  background:#090b0e;
+  border:1px solid #343a43;
+  color:white;
+  outline:none;
+  font-size:12px;
+}
+#authBox input:focus{border-color:#aeb5bf}
+.platform-select{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
 .platform-option{
-  background:#0b100c;border:1px solid #354132;color:white;padding:13px;
-  cursor:pointer;text-align:center;
+  padding:13px;
+  background:#0a0c0f;
+  border:1px solid #343a43;
+  color:#c0c6ce;
+  font-size:10px;
+  font-weight:800;
 }
-.platform-option.active{border-color:var(--green);background:#1b2813;color:var(--green)}
-.platform-option strong{display:block;font-size:19px;margin-bottom:5px}
+.platform-option strong{
+  display:block;
+  font-size:20px;
+  margin-bottom:5px;
+}
+.platform-option.active{
+  border-color:#c2c8d0;
+  background:#252a31;
+  color:white;
+}
 #submitAuth{width:100%;margin-top:22px}
 #switchAuth{
-  background:none;border:0;color:var(--green);margin-top:18px;
-  font-size:12px;width:100%;
+  display:block;
+  margin:18px auto 0;
+  background:none;
+  border:0;
+  color:#c5cbd3;
+  font-size:11px;
 }
-#authMessage{color:var(--green);font-size:13px;line-height:1.6;margin-top:15px}
-#authMessage.error{color:#ff8585}
-@media(max-width:800px){
-  header{padding:15px 5%;flex-wrap:wrap;gap:15px}
-  nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
-  nav a{white-space:nowrap}
-  .auth-btn{margin-left:auto}
-  .hero{padding:80px 6%;min-height:470px}
-  section{padding:55px 6%}
-  .cards{grid-template-columns:1fr}
-  .info-row{grid-template-columns:1fr}
+#authMessage{
+  color:#cbd1d8;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+}
+#authMessage.error{color:var(--danger)}
+#authMessage:empty{display:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{gap:15px}
+  nav a{font-size:10px}
+  .header-status{display:none}
+  .tournament-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  header{height:auto;min-height:70px}
+  .header-inner{padding:12px 17px;flex-wrap:wrap;gap:12px}
+  .logo{font-size:16px}
+  .logo-mark{width:31px;height:31px}
+  .header-actions{margin-left:auto}
+  .header-actions .btn{padding:10px 11px;font-size:9px}
+  nav{
+    order:3;
+    width:100%;
+    overflow-x:auto;
+    padding:8px 0 3px;
+    gap:22px;
+  }
+  nav a{white-space:nowrap;font-size:10px}
+  .hero{min-height:540px}
+  .hero-inner{padding:75px 20px}
+  .hero h1{font-size:69px}
+  .hero-description{font-size:12px}
+  .hero:after{font-size:180px;right:-10%;opacity:.7}
+  .container{padding:0 18px}
+  .section{padding:62px 0}
+  .section-heading{align-items:flex-start;flex-direction:column}
+  .section-heading h2{font-size:36px}
+  .section-heading p{text-align:left}
+  .feature-grid,.showcase-grid{grid-template-columns:1fr}
+  .tournament-list{grid-template-columns:1fr}
+  .tournament-form{grid-template-columns:1fr}
+  .field.full,.tournament-form button{grid-column:auto}
+  .ranking-placeholder{padding:25px;align-items:flex-start}
+  .ranking-placeholder h3{font-size:25px}
+  .ranking-symbol{font-size:45px}
+  .footer-inner{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">PUBG <span>CONSOLE</span></div>
-  <nav>
-    <a href="#turnuvalar">Turnuvalar</a>
-    <a href="#takimlar">Takımlar</a>
-    <a href="#oyuncular">Oyuncular</a>
-    <a href="#siralama">Sıralama</a>
-  </nav>
-  <button class="auth-btn" id="authBtn">GİRİŞ / KAYIT</button>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">P</div>
+      <div>PUBG <span>CONSOLE</span></div>
+    </a>
+
+    <nav>
+      <a href="#turnuvalar">TURNUVALAR</a>
+      <a href="#takimlar">TAKIMLAR</a>
+      <a href="#oyuncular">OYUNCULAR</a>
+      <a href="#siralama">SIRALAMA</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-status"><span class="status-dot"></span> CONSOLE COMMUNITY</div>
+      <button class="btn btn-light" id="authBtn">GİRİŞ / KAYIT</button>
+    </div>
+  </div>
 </header>
 
-<section id="turnuva-yonetimi" class="dark-section">
-  <div class="section-head">
-    <h2>Turnuva Merkezi</h2>
-    <span>TOURNAMENT HUB</span>
-  </div>
-
-  <div id="adminTournamentPanel" class="tournament-panel admin-only">
-    <h3>YENİ TURNUVA OLUŞTUR</h3>
-    <form id="tournamentForm" class="tournament-form">
-      <input id="tTitle" placeholder="Turnuva adı" required>
-      <input id="tMode" placeholder="Oyun modu (Squad, Duo vb.)">
-      <select id="tPlatform">
-        <option value="Xbox">Xbox</option>
-        <option value="PlayStation">PlayStation</option>
-        <option value="Cross-platform">Cross-platform</option>
-      </select>
-      <input id="tMax" type="number" min="1" placeholder="Maksimum takım" required>
-      <label>Kayıt başlangıcı
-        <input id="tRegStart" type="datetime-local">
-      </label>
-      <label>Kayıt bitişi
-        <input id="tRegEnd" type="datetime-local">
-      </label>
-      <label>Turnuva tarihi
-        <input id="tStart" type="datetime-local" required>
-      </label>
-      <input id="tPrize" placeholder="Ödül">
-      <textarea id="tDescription" placeholder="Turnuva açıklaması"></textarea>
-      <textarea id="tRules" placeholder="Turnuva kuralları"></textarea>
-      <button type="submit">TURNUVAYI OLUŞTUR</button>
-    </form>
-    <p id="tournamentMessage"></p>
-  </div>
-
-  <div id="tournamentList" class="tournament-list">
-    <p>Turnuvalar yükleniyor...</p>
-  </div>
-</section>
-
 <main>
-<div class="hero">
-  <div class="hero-content">
-    <div class="tag">THE CONSOLE PUBG COMMUNITY</div>
-    <h1>REKABETİN<br><span>YENİ MERKEZİ.</span></h1>
-    <p>
-      Konsol PUBG oyuncularının buluşma noktası.
-      Takımını oluştur, oyuncuları keşfet, turnuvalara katıl
-      ve rekabette kendi yerini al.
-    </p>
-    <div class="hero-actions">
-      <a class="primary" href="#turnuvalar" style="text-decoration:none">TURNUVALARI KEŞFET</a>
-      <a class="secondary" href="#oyuncular">OYUNCULARI KEŞFET</a>
-    </div>
-    <div class="platforms">
-      <div class="platform"><span class="platform-mark">X</span> XBOX</div>
-      <div class="platform"><span class="platform-mark">PS</span> PLAYSTATION</div>
-    </div>
-  </div>
-</div>
 
-<section id="turnuvalar">
-  <div class="section-head">
-    <h2>Turnuvalar</h2><span>COMPETE & WIN</span>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">◈</div>
-      <small>TOURNAMENTS</small>
-      <h3>Turnuvalara katıl</h3>
-      <p>Yayınlanan turnuvaları keşfet ve takımınla mücadeleye hazırlan.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">⌘</div>
-      <small>YOUR TEAM</small>
-      <h3>Kendi takımını kur</h3>
-      <p>Oyuncularını bir araya getir, kadronu oluştur ve başvurularını yönet.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">♛</div>
-      <small>LEADERBOARD</small>
-      <h3>Zirveye yüksel</h3>
-      <p>Turnuva performansını göster ve sıralamada yerini al.</p>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="eyebrow">THE CONSOLE PUBG COMMUNITY</div>
+      <h1>PLAY TO<br><span>COMPETE.</span></h1>
+      <p class="hero-description">
+        Konsol PUBG rekabetinin yeni merkezi.
+        Takımını oluştur, oyuncuları keşfet, turnuvalara katıl
+        ve kendi hikâyeni yaz.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#turnuvalar" class="btn btn-light">TURNUVALARI KEŞFET ↗</a>
+        <a href="#takimlar" class="btn">TOPLULUĞU KEŞFET</a>
+      </div>
+
+      <div class="hero-platforms">
+        <div class="platform-chip"><span class="platform-icon">X</span> XBOX</div>
+        <div class="platform-chip"><span class="platform-icon">PS</span> PLAYSTATION</div>
+        <div class="platform-chip"><span class="platform-icon">PUBG</span> BATTLE ROYALE</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="dark-section" id="takimlar">
-  <div class="section-head">
-    <h2>Takımlar</h2><span>FIND YOUR SQUAD</span>
-  </div>
-  <div class="info-row">
-    <div class="info-box">
-      <h3>Takımını oluştur</h3>
-      <p>Kendi takım profilini oluştur, oyuncularını davet et ve kadronu yönet.</p>
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">ONE COMMUNITY. ONE BATTLEGROUND.</div>
+        <h2>REKABETİN MERKEZİ</h2>
+      </div>
+      <p>Oyuncular, takımlar ve turnuvalar tek bir platformda buluşuyor.</p>
     </div>
-    <div class="info-box">
-      <h3>Yeni takım arkadaşları bul</h3>
-      <p>Farklı takımları ve oyuncuları keşfet. Rekabete birlikte hazırlan.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-number">01</div>
+        <h3>Turnuvalara katıl</h3>
+        <p>Güncel turnuvaları keşfet, takımınla kayıt ol ve mücadeleye hazırlan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-number">02</div>
+        <h3>Takımını oluştur</h3>
+        <p>Kendi takımını kur, logonu belirle ve oyuncularını aynı çatı altında topla.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-number">03</div>
+        <h3>Oyuncuları keşfet</h3>
+        <p>Yeni oyuncular bul, takım arkadaşları keşfet ve topluluğa katıl.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="oyuncular">
-  <div class="section-head">
-    <h2>Oyuncular</h2><span>DISCOVER PLAYERS</span>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">◎</div>
-      <small>PLAYER PROFILES</small>
-      <h3>Oyuncu profilleri</h3>
-      <p>Oyuncuların platformlarını ve PUBG kullanıcı adlarını keşfet.</p>
+<section class="section section-dark" id="turnuvalar">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">COMPETE. PERFORM. WIN.</div>
+        <h2>TURNUVA MERKEZİ</h2>
+      </div>
+      <p>Yayınlanan turnuvaları incele ve takımınla rekabete katıl.</p>
     </div>
-    <div class="card">
-      <div class="card-icon">⌕</div>
-      <small>FREE AGENTS</small>
-      <h3>Serbest oyuncular</h3>
-      <p>Takım arayan oyuncuları bul ve kadron için yeni isimler keşfet.</p>
+
+    <div id="adminTournamentPanel" class="tournament-panel" style="display:none">
+      <div class="admin-heading">
+        <h3>YENİ TURNUVA OLUŞTUR</h3>
+        <span class="admin-label">ADMIN PANEL</span>
+      </div>
+
+      <form id="tournamentForm" class="tournament-form">
+        <div class="field">
+          <label>TURNUVA ADI</label>
+          <input id="tTitle" placeholder="Örn. PUBG Console Cup" required>
+        </div>
+
+        <div class="field">
+          <label>OYUN MODU</label>
+          <input id="tMode" placeholder="Squad, Duo, Solo">
+        </div>
+
+        <div class="field">
+          <label>PLATFORM</label>
+          <select id="tPlatform">
+            <option value="Xbox">Xbox</option>
+            <option value="PlayStation">PlayStation</option>
+            <option value="Cross-platform">Cross-platform</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>MAKSİMUM TAKIM SAYISI</label>
+          <input id="tMax" type="number" min="1" placeholder="Örn. 16" required>
+        </div>
+
+        <div class="field">
+          <label>KAYIT BAŞLANGICI</label>
+          <input id="tRegStart" type="datetime-local">
+        </div>
+
+        <div class="field">
+          <label>KAYIT BİTİŞİ</label>
+          <input id="tRegEnd" type="datetime-local">
+        </div>
+
+        <div class="field">
+          <label>TURNUVA TARİHİ</label>
+          <input id="tStart" type="datetime-local" required>
+        </div>
+
+        <div class="field">
+          <label>ÖDÜL</label>
+          <input id="tPrize" placeholder="Ödül bilgisi">
+        </div>
+
+        <div class="field full">
+          <label>AÇIKLAMA</label>
+          <textarea id="tDescription" placeholder="Turnuva hakkında bilgi..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label>TURNUVA KURALLARI</label>
+          <textarea id="tRules" placeholder="Turnuva kurallarını yaz..."></textarea>
+        </div>
+
+        <button class="btn btn-light" type="submit">TURNUVAYI OLUŞTUR ↗</button>
+      </form>
+      <p id="tournamentMessage"></p>
     </div>
-    <div class="card">
-      <div class="card-icon">✦</div>
-      <small>COMMUNITY</small>
-      <h3>Topluluğa katıl</h3>
-      <p>Hesabını oluştur ve PUBG Console topluluğunun bir parçası ol.</p>
+
+    <div id="tournamentList" class="tournament-list">
+      <div class="empty-state">Turnuvalar yükleniyor...</div>
     </div>
   </div>
 </section>
 
-<section class="dark-section" id="siralama">
-  <div class="section-head">
-    <h2>Sıralama</h2><span>THE BEST OF THE BEST</span>
-  </div>
-  <div class="info-box">
-    <h3>Rekabet burada başlıyor.</h3>
-    <p>Turnuva sonuçları, takım puanları ve oyuncu istatistikleri bu alanda yayınlanacak.</p>
+<section class="section" id="takimlar">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">BUILD YOUR SQUAD</div>
+        <h2>TAKIMINI KUR</h2>
+      </div>
+      <p>Kendi takımını oluştur, kadronu yönet ve yeni oyuncular keşfet.</p>
+    </div>
+
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <div class="showcase-icon">✚</div>
+        <span class="showcase-label">CREATE YOUR TEAM</span>
+        <h3>Kendi takımını oluştur</h3>
+        <p>Takım adını, etiketini ve logonu belirle. Kendi PUBG ekibini kur.</p>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-icon">♙</div>
+        <span class="showcase-label">MANAGE YOUR ROSTER</span>
+        <h3>Kadronu yönet</h3>
+        <p>Oyuncularını bir araya getir, takım kadronu oluştur ve yönet.</p>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-icon">⌕</div>
+        <span class="showcase-label">FIND YOUR SQUAD</span>
+        <h3>Takım arkadaşları bul</h3>
+        <p>Topluluktaki oyuncuları keşfet ve yeni takım arkadaşları edin.</p>
+      </div>
+    </div>
   </div>
 </section>
+
+<section class="section section-dark" id="oyuncular">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">YOUR GAME. YOUR IDENTITY.</div>
+        <h2>OYUNCU TOPLULUĞU</h2>
+      </div>
+      <p>Oyuncu kimliğini oluştur ve PUBG Console topluluğunda yerini al.</p>
+    </div>
+
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <div class="showcase-icon">◎</div>
+        <span class="showcase-label">PLAYER IDENTITY</span>
+        <h3>Kendi profilin</h3>
+        <p>Oyuncu adını, platformunu ve profil bilgilerini tek yerde topla.</p>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-icon">⌖</div>
+        <span class="showcase-label">FREE AGENTS</span>
+        <h3>Serbest oyuncular</h3>
+        <p>Takım arayan oyuncuları keşfet ve kadron için yeni isimler bul.</p>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-icon">↗</div>
+        <span class="showcase-label">YOUR COMMUNITY</span>
+        <h3>Topluluğa katıl</h3>
+        <p>Hesabını oluştur, kendi oyuncu kimliğini oluştur ve topluluğa katıl.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="siralama">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">THE BEST OF THE BEST</div>
+        <h2>REKABET SIRALAMASI</h2>
+      </div>
+      <p>En iyi takımların ve oyuncuların mücadele ettiği alan.</p>
+    </div>
+
+    <div class="ranking-placeholder">
+      <div>
+        <h3>ZİRVEDE KİM VAR?</h3>
+        <p>Turnuva sonuçları ve performans verileri burada yayınlanacak.</p>
+      </div>
+      <div class="ranking-symbol">#01</div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <div class="footer-inner">
-    <div><strong style="color:var(--green)">PUBG CONSOLE</strong><br><br>Bağımsız konsol oyuncu topluluğu.</div>
-    <div>© 2026 PUBG CONSOLE. Tüm hakları saklıdır.</div>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">PUBG <span>CONSOLE</span></div>
+      <div class="footer-note">INDEPENDENT CONSOLE PUBG COMMUNITY</div>
+    </div>
+    <div class="footer-note">
+      © 2026 PUBG CONSOLE<br>
+      Bağımsız oyuncu topluluğu platformu.
+    </div>
   </div>
 </footer>
 
+<!-- LOGIN / REGISTER -->
 <div id="authModal">
   <div id="authBox">
     <div class="modal-top">
       <h2 id="authTitle">HESABINA GİRİŞ YAP</h2>
-      <button id="closeAuth">✕</button>
+      <button id="closeAuth" type="button">✕</button>
     </div>
+
     <form id="authForm">
       <div id="registerFields" style="display:none">
         <label>OYUNCU PROFİL ADI</label>
         <input id="nickname" placeholder="Profilinde görünecek ad" maxlength="30">
+
         <label>PLATFORMUN</label>
         <div class="platform-select">
           <button type="button" class="platform-option active" data-platform="Xbox">
-            <strong> X </strong>XBOX
+            <strong>X</strong>XBOX
           </button>
           <button type="button" class="platform-option" data-platform="PlayStation">
             <strong>PS</strong>PLAYSTATION
           </button>
         </div>
+
         <label>PUBG OYUN İÇİ ADIN</label>
         <input id="gameId" placeholder="PUBG kullanıcı adın" maxlength="40">
       </div>
+
       <label>E-POSTA ADRESİ</label>
       <input id="email" type="email" placeholder="ornek@gmail.com" autocomplete="email" required>
+
       <label>ŞİFRE</label>
       <input id="password" type="password" placeholder="Şifren" minlength="6" autocomplete="current-password" required>
-      <button class="primary" id="submitAuth" type="submit">GİRİŞ YAP</button>
+
+      <button class="btn btn-light" id="submitAuth" type="submit">GİRİŞ YAP</button>
     </form>
-    <button id="switchAuth">Hesabın yok mu? Kayıt ol</button>
+
+    <button id="switchAuth" type="button">Hesabın yok mu? Kayıt ol</button>
     <p id="authMessage"></p>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script>
-const modal = document.getElementById("authModal");
-const authButton = document.getElementById("authBtn");
-const message = document.getElementById("authMessage");
-const form = document.getElementById("authForm");
 
-let registerMode = false;
-let selectedPlatform = "Xbox";
+<script>
+/* SUPABASE CONNECTION */
 let db = null;
 
-function showMessage(text, error=false) {
-  message.textContent = text;
-  message.classList.toggle("error", error);
-}
-
-if (window.supabase && window.SUPABASE_CONFIG &&
-    window.SUPABASE_CONFIG.url && window.SUPABASE_CONFIG.anonKey) {
+if (
+  window.supabase &&
+  window.SUPABASE_CONFIG &&
+  window.SUPABASE_CONFIG.url &&
+  window.SUPABASE_CONFIG.anonKey
+) {
   db = window.supabase.createClient(
     window.SUPABASE_CONFIG.url,
     window.SUPABASE_CONFIG.anonKey
   );
-} else {
-  authButton.textContent = "BAĞLANTI HATASI";
 }
 
-authButton.onclick = async () => {
+/* AUTH ELEMENTS */
+const modal = document.getElementById("authModal");
+const authButton = document.getElementById("authBtn");
+const authMessage = document.getElementById("authMessage");
+const authForm = document.getElementById("authForm");
+
+let registerMode = false;
+let selectedPlatform = "Xbox";
+let userSession = false;
+
+function showAuthMessage(text, error = false) {
+  authMessage.textContent = text;
+  authMessage.classList.toggle("error", error);
+}
+
+function updateAuthButton() {
+  authButton.textContent = userSession ? "ÇIKIŞ YAP" : "GİRİŞ / KAYIT";
+}
+
+async function refreshAuthState() {
   if (!db) {
-    alert("Supabase bağlantısı bulunamadı. Lütfen daha sonra tekrar dene.");
+    authButton.textContent = "BAĞLANTI HATASI";
     return;
   }
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    console.error("Oturum kontrol hatası:", error);
+    return;
+  }
+
+  userSession = !!data.session;
+  updateAuthButton();
+}
+
+/* OPEN / CLOSE AUTH */
+authButton.addEventListener("click", async () => {
+  if (!db) {
+    alert("Supabase bağlantısı bulunamadı. supabase-config.js dosyasını kontrol et.");
+    return;
+  }
+
   const { data } = await db.auth.getSession();
+
   if (data.session) {
     const { error } = await db.auth.signOut();
-    if (error) showMessage(error.message, true);
+
+    if (error) {
+      alert("Çıkış yapılamadı: " + error.message);
+      return;
+    }
+
+    userSession = false;
+    updateAuthButton();
+    await loadTournaments();
   } else {
     modal.style.display = "flex";
   }
-};
-
-document.getElementById("closeAuth").onclick = () => {
-  modal.style.display = "none";
-  showMessage("");
-};
-
-modal.addEventListener("click", e => {
-  if (e.target === modal) modal.style.display = "none";
 });
 
-document.getElementById("switchAuth").onclick = () => {
+document.getElementById("closeAuth").addEventListener("click", () => {
+  modal.style.display = "none";
+  showAuthMessage("");
+});
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    modal.style.display = "none";
+    showAuthMessage("");
+  }
+});
+
+/* SWITCH LOGIN / REGISTER */
+document.getElementById("switchAuth").addEventListener("click", () => {
   registerMode = !registerMode;
+
   document.getElementById("registerFields").style.display =
     registerMode ? "block" : "none";
+
   document.getElementById("authTitle").textContent =
     registerMode ? "HESAP OLUŞTUR" : "HESABINA GİRİŞ YAP";
+
   document.getElementById("submitAuth").textContent =
     registerMode ? "KAYIT OL" : "GİRİŞ YAP";
+
   document.getElementById("switchAuth").textContent =
-    registerMode ? "Zaten hesabın var mı? Giriş yap" : "Hesabın yok mu? Kayıt ol";
+    registerMode
+      ? "Zaten hesabın var mı? Giriş yap"
+      : "Hesabın yok mu? Kayıt ol";
+
   document.getElementById("password").autocomplete =
     registerMode ? "new-password" : "current-password";
-  showMessage("");
-};
 
-document.querySelectorAll(".platform-option").forEach(button => {
-  button.onclick = () => {
-    selectedPlatform = button.dataset.platform;
-    document.querySelectorAll(".platform-option").forEach(b =>
-      b.classList.toggle("active", b === button)
-    );
-  };
+  showAuthMessage("");
 });
 
-form.onsubmit = async e => {
-  e.preventDefault();
+/* PLATFORM SELECT */
+document.querySelectorAll(".platform-option").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedPlatform = button.dataset.platform;
+
+    document.querySelectorAll(".platform-option").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+  });
+});
+
+/* LOGIN / REGISTER SUBMIT */
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
   if (!db) {
-    showMessage("Supabase bağlantısı kurulamadı.", true);
+    showAuthMessage("Supabase bağlantısı kurulamadı.", true);
     return;
   }
 
-  const submit = document.getElementById("submitAuth");
-  submit.disabled = true;
-  submit.textContent = "İŞLEM YAPILIYOR...";
-  showMessage("");
+  const submitButton = document.getElementById("submitAuth");
+  submitButton.disabled = true;
+  submitButton.textContent = "İŞLEM YAPILIYOR...";
+  showAuthMessage("");
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
@@ -426,7 +1094,7 @@ form.onsubmit = async e => {
       const gameId = document.getElementById("gameId").value.trim();
 
       if (!nickname || !gameId) {
-        showMessage("Lütfen profil adını ve PUBG oyun içi adını doldur.", true);
+        showAuthMessage("Profil adını ve PUBG oyun içi adını doldur.", true);
         return;
       }
 
@@ -435,7 +1103,7 @@ form.onsubmit = async e => {
         password,
         options: {
           data: {
-            nickname,
+            nickname: nickname,
             platform: selectedPlatform,
             game_id: gameId
           }
@@ -445,56 +1113,93 @@ form.onsubmit = async e => {
       if (result.error) throw result.error;
 
       if (result.data.session) {
-        showMessage("Hesabın oluşturuldu! Giriş yaptın.");
+        userSession = true;
+        updateAuthButton();
+        showAuthMessage("Hesabın oluşturuldu. Hoş geldin!");
+        await loadTournaments();
+
+        setTimeout(() => {
+          modal.style.display = "none";
+          showAuthMessage("");
+        }, 1200);
       } else {
-        showMessage("Kayıt başarılı! E-postana gelen doğrulama bağlantısına tıkla.");
+        showAuthMessage("Kayıt başarılı! E-postana gelen doğrulama bağlantısına tıkla.");
       }
+
     } else {
       result = await db.auth.signInWithPassword({ email, password });
-      if (result.error) throw result.error;
-      showMessage("Giriş başarılı! Hoş geldin.");
-    }
 
-    if (result.data.session) {
+      if (result.error) throw result.error;
+
+      userSession = true;
+      updateAuthButton();
+      showAuthMessage("Giriş başarılı! Hoş geldin.");
+
+      await loadTournaments();
+
       setTimeout(() => {
         modal.style.display = "none";
-        showMessage("");
-      }, 1500);
+        showAuthMessage("");
+      }, 1200);
     }
+
   } catch (error) {
-    showMessage("Hata: " + (error.message || "İşlem tamamlanamadı."), true);
+    showAuthMessage("Hata: " + (error.message || "İşlem tamamlanamadı."), true);
   } finally {
-    submit.disabled = false;
-    submit.textContent = registerMode ? "KAYIT OL" : "GİRİŞ YAP";
+    submitButton.disabled = false;
+    submitButton.textContent = registerMode ? "KAYIT OL" : "GİRİŞ YAP";
   }
-};
+});
 
-async function updateAuthButton() {
-  if (!db) return;
-  const { data } = await db.auth.getSession();
-  authButton.textContent = data.session ? "ÇIKIŞ YAP" : "GİRİŞ / KAYIT";
-}
-
-if (db) {
-  updateAuthButton();
-  db.auth.onAuthStateChange(() => updateAuthButton());
-}
-  
+/* TOURNAMENTS */
 const tournamentList = document.getElementById("tournamentList");
 const adminPanel = document.getElementById("adminTournamentPanel");
 const tournamentMessage = document.getElementById("tournamentMessage");
 
-async function loadTournaments() {
-  if (!db) return;
+function formatDate(value) {
+  if (!value) return "Tarih belirlenmedi";
 
-  const { data: { user } } = await db.auth.getUser();
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "Tarih belirlenmedi";
+
+  return date.toLocaleString("tr-TR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function createTextElement(tag, className, content) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = content || "";
+  return element;
+}
+
+async function loadTournaments() {
+  if (!db) {
+    tournamentList.textContent = "Supabase bağlantısı kurulamadı.";
+    return;
+  }
+
+  const { data: sessionData } = await db.auth.getSession();
+  const user = sessionData.session?.user || null;
+  userSession = !!user;
+  updateAuthButton();
+
+  let isAdmin = false;
 
   if (user) {
-    const { data: isAdmin } = await db.rpc("is_site_admin");
-    adminPanel.style.display = isAdmin ? "block" : "none";
-  } else {
-    adminPanel.style.display = "none";
+    const { data: adminResult, error: adminError } =
+      await db.rpc("is_site_admin");
+
+    if (!adminError) isAdmin = !!adminResult;
   }
+
+  adminPanel.style.display = isAdmin ? "block" : "none";
 
   const { data, error } = await db
     .from("tournaments")
@@ -502,55 +1207,116 @@ async function loadTournaments() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    tournamentList.textContent = "Turnuvalar yüklenemedi: " + error.message;
+    tournamentList.replaceChildren(
+      createTextElement(
+        "div",
+        "empty-state",
+        "Turnuvalar yüklenemedi: " + error.message
+      )
+    );
     return;
   }
 
   tournamentList.replaceChildren();
 
   if (!data || data.length === 0) {
-    tournamentList.textContent = "Henüz turnuva oluşturulmadı.";
+    tournamentList.appendChild(
+      createTextElement(
+        "div",
+        "empty-state",
+        "Henüz yayınlanmış bir turnuva bulunmuyor."
+      )
+    );
     return;
   }
 
-  data.forEach(t => {
-    const card = document.createElement("div");
+  data.forEach(tournament => {
+    const card = document.createElement("article");
     card.className = "tournament-item";
 
-    const title = document.createElement("h3");
-    title.textContent = t.title;
+    const top = document.createElement("div");
+    top.className = "tournament-topline";
 
-    const details = document.createElement("p");
-    details.textContent =
-      `${t.platform || ""} • ${t.game_mode || ""} • ${t.status}`;
+    top.appendChild(
+      createTextElement("span", "tournament-tag", "PUBG CONSOLE")
+    );
 
-    const date = document.createElement("p");
-    date.textContent = t.start_at
-      ? "Başlangıç: " + new Date(t.start_at).toLocaleString("tr-TR")
-      : "Tarih belirlenmedi";
+    let statusText = tournament.status || "Bilinmiyor";
 
-    const description = document.createElement("p");
-    description.textContent = t.description || "";
+    const statusNames = {
+      draft: "Taslak",
+      open: "Kayıt açık",
+      ongoing: "Devam ediyor",
+      completed: "Tamamlandı"
+    };
 
-    card.append(title, details, date, description);
+    top.appendChild(
+      createTextElement(
+        "span",
+        "tournament-status",
+        statusNames[statusText] || statusText
+      )
+    );
 
-    if (userSession) {
-      const registerButton = document.createElement("button");
-      registerButton.textContent = "TAKIMIMI KAYDET";
-      registerButton.onclick = () => registerTeam(t.id);
-      card.append(registerButton);
+    const title = createTextElement("h3", "", tournament.title);
+
+    const details = createTextElement(
+      "p",
+      "",
+      (tournament.platform || "Platform belirtilmedi") +
+      "  /  " +
+      (tournament.game_mode || "Mod belirtilmedi")
+    );
+
+    const date = createTextElement(
+      "p",
+      "",
+      "Turnuva: " + formatDate(tournament.start_at)
+    );
+
+    const prize = tournament.prize
+      ? createTextElement("p", "", "Ödül: " + tournament.prize)
+      : null;
+
+    const description = createTextElement(
+      "p",
+      "tournament-description",
+      tournament.description || "Turnuva detayları yakında."
+    );
+
+    card.append(top, title, details, date);
+
+    if (prize) card.appendChild(prize);
+
+    card.appendChild(description);
+
+    if (user && tournament.status === "open") {
+      const registerButton = createTextElement(
+        "button",
+        "btn btn-light btn-small",
+        "TAKIMIMI KAYDET ↗"
+      );
+
+      registerButton.type = "button";
+      registerButton.addEventListener("click", () => {
+        registerTeam(tournament.id);
+      });
+
+      card.appendChild(registerButton);
     }
 
-    tournamentList.append(card);
+    tournamentList.appendChild(card);
   });
 }
 
-let userSession = false;
-
+/* TEAM REGISTRATION */
 async function registerTeam(tournamentId) {
-  const { data: { user } } = await db.auth.getUser();
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
 
-  if (!user) {
+  const user = sessionData.session?.user;
+
+  if (sessionError || !user) {
     alert("Önce giriş yapmalısın.");
     return;
   }
@@ -561,7 +1327,7 @@ async function registerTeam(tournamentId) {
     .eq("captain_id", user.id);
 
   if (teamError) {
-    alert(teamError.message);
+    alert("Takımlar yüklenemedi: " + teamError.message);
     return;
   }
 
@@ -570,86 +1336,150 @@ async function registerTeam(tournamentId) {
     return;
   }
 
+  let selectedTeam = teams[0];
+
   if (teams.length > 1) {
     const choice = prompt(
       "Kayıt yapılacak takımın numarasını yaz:\n" +
-      teams.map((t, i) => `${i + 1}. ${t.name}`).join("\n")
+      teams.map((team, index) =>
+        (index + 1) + ". " + team.name
+      ).join("\n")
     );
-    const index = Number(choice) - 1;
-    if (!Number.isInteger(index) || !teams[index]) return;
-    await submitTeamEntry(tournamentId, teams[index].id);
-  } else {
-    await submitTeamEntry(tournamentId, teams[0].id);
-  }
-}
 
-async function submitTeamEntry(tournamentId, teamId) {
-  const { error } = await db.from("tournament_entries").insert({
-    tournament_id: tournamentId,
-    team_id: teamId,
-    status: "pending"
-  });
+    if (choice === null) return;
+
+    const index = Number(choice) - 1;
+
+    if (!Number.isInteger(index) || !teams[index]) {
+      alert("Geçerli bir takım numarası girmedin.");
+      return;
+    }
+
+    selectedTeam = teams[index];
+  }
+
+  const { error } = await db
+    .from("tournament_entries")
+    .insert({
+      tournament_id: tournamentId,
+      team_id: selectedTeam.id,
+      status: "pending"
+    });
 
   if (error) {
-    alert("Kayıt yapılamadı: " + error.message);
+    if (error.code === "23505") {
+      alert("Bu takımın turnuvaya zaten başvurusu bulunuyor.");
+    } else {
+      alert("Başvuru yapılamadı: " + error.message);
+    }
     return;
   }
 
   alert("Takım başvurun alındı. Admin onayı bekleniyor.");
 }
 
-document.getElementById("tournamentForm").onsubmit = async e => {
-  e.preventDefault();
+/* CREATE TOURNAMENT */
+document.getElementById("tournamentForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) return;
-
-  const { data: isAdmin, error: adminError } =
-    await db.rpc("is_site_admin");
-
-  if (adminError || !isAdmin) {
-    alert("Bu işlem için admin yetkisi gerekiyor.");
-    return;
-  }
-
-  const value = id => document.getElementById(id).value;
-
-  const { error } = await db.from("tournaments").insert({
-    title: value("tTitle"),
-    game_mode: value("tMode"),
-    platform: value("tPlatform"),
-    max_teams: Number(value("tMax")),
-    registration_start_at: value("tRegStart") || null,
-    registration_end_at: value("tRegEnd") || null,
-    start_at: value("tStart"),
-    prize: value("tPrize"),
-    description: value("tDescription"),
-    rules: value("tRules"),
-    status: "open"
-  });
-
-  if (error) {
-    tournamentMessage.textContent = "Hata: " + error.message;
-    return;
-  }
-
-  tournamentMessage.textContent = "Turnuva oluşturuldu!";
-  e.target.reset();
-  loadTournaments();
-};
-
-async function refreshTournamentSession() {
   if (!db) return;
-  const { data } = await db.auth.getSession();
-  userSession = !!data.session;
-  await loadTournaments();
-}
 
+  const submitButton = event.submitter;
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "OLUŞTURULUYOR...";
+  }
+
+  try {
+    const { data: sessionData } = await db.auth.getSession();
+    const user = sessionData.session?.user;
+
+    if (!user) {
+      alert("Bu işlem için giriş yapmalısın.");
+      return;
+    }
+
+    const { data: isAdmin, error: adminError } =
+      await db.rpc("is_site_admin");
+
+    if (adminError || !isAdmin) {
+      alert("Bu işlem için admin yetkisi gerekiyor.");
+      return;
+    }
+
+    const value = id => document.getElementById(id).value.trim();
+
+    const title = value("tTitle");
+    const maxTeams = Number(value("tMax"));
+
+    if (!title || !Number.isInteger(maxTeams) || maxTeams < 1) {
+      alert("Turnuva adı ve geçerli takım sayısı girmelisin.");
+      return;
+    }
+
+    const startValue = value("tStart");
+    const regStartValue = value("tRegStart");
+    const regEndValue = value("tRegEnd");
+
+    const payload = {
+      title: title,
+      game_mode: value("tMode"),
+      platform: value("tPlatform"),
+      max_teams: maxTeams,
+      registration_start_at: regStartValue
+        ? new Date(regStartValue).toISOString()
+        : null,
+      registration_end_at: regEndValue
+        ? new Date(regEndValue).toISOString()
+        : null,
+      start_at: new Date(startValue).toISOString(),
+      prize: value("tPrize"),
+      description: value("tDescription"),
+      rules: value("tRules"),
+      status: "open"
+    };
+
+    const { error } = await db
+      .from("tournaments")
+      .insert(payload);
+
+    if (error) {
+      tournamentMessage.textContent = "Hata: " + error.message;
+      return;
+    }
+
+    tournamentMessage.textContent = "Turnuva başarıyla oluşturuldu.";
+    event.target.reset();
+
+    await loadTournaments();
+
+  } catch (error) {
+    tournamentMessage.textContent =
+      "Hata: " + (error.message || "İşlem tamamlanamadı.");
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "TURNUVAYI OLUŞTUR ↗";
+    }
+  }
+});
+
+/* AUTH STATE CHANGES */
 if (db) {
-  refreshTournamentSession();
-  db.auth.onAuthStateChange(() => refreshTournamentSession());
-}
+  refreshAuthState();
+  loadTournaments();
 
+  db.auth.onAuthStateChange(() => {
+    setTimeout(() => {
+      refreshAuthState();
+      loadTournaments();
+    }, 0);
+  });
+} else {
+  authButton.textContent = "BAĞLANTI HATASI";
+  tournamentList.textContent = "Supabase bağlantısı kurulamadı.";
+}
 </script>
+
 </body>
 </html>
