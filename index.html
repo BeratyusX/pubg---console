@@ -70,6 +70,164 @@ footer{padding:30px 8%;border-top:1px solid #252a27;color:#777;font-size:12px}
 <footer>PUBG CONSOLE © 2026 — Bağımsız konsol oyuncu topluluğu.</footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+  <style>
+#authBtn {
+  background:#c5ff36;color:#111;border:0;padding:11px 18px;
+  font-weight:bold;cursor:pointer;margin-left:20px;
+}
+#authModal {
+  display:none;position:fixed;inset:0;background:#000c;
+  z-index:9999;align-items:center;justify-content:center;padding:20px;
+}
+#authBox {
+  background:#151917;border:1px solid #394332;padding:30px;
+  width:100%;max-width:420px;position:relative;
+}
+#authBox h2 {color:#c5ff36;margin-bottom:20px}
+#authBox input,#authBox select {
+  display:block;width:100%;padding:13px;margin:10px 0;
+  background:#0b0d0c;color:white;border:1px solid #394332;
+}
+#authBox button {
+  padding:12px;background:#c5ff36;color:#111;border:0;
+  font-weight:bold;cursor:pointer;margin-top:10px;
+}
+#authBox .switch {
+  background:transparent;color:#c5ff36;margin-left:10px;
+}
+#authMessage {color:#c5ff36;margin-top:15px;font-size:14px}
+#closeAuth {float:right;background:transparent!important;color:white!important}
+</style>
+
+<div id="authModal">
+  <div id="authBox">
+    <button id="closeAuth">KAPAT ✕</button>
+    <h2 id="authTitle">HESABINA GİRİŞ YAP</h2>
+
+    <form id="authForm">
+      <div id="registerFields" style="display:none">
+        <input id="nickname" placeholder="Oyuncu adın" maxlength="30">
+        <select id="platform">
+          <option value="Xbox">Xbox</option>
+          <option value="PlayStation">PlayStation</option>
+        </select>
+        <input id="gameId" placeholder="PUBG oyun içi adın">
+      </div>
+
+      <input id="email" type="email" placeholder="E-posta adresin" required>
+      <input id="password" type="password" placeholder="Şifren" minlength="6" required>
+
+      <button id="submitAuth" type="submit">GİRİŞ YAP</button>
+    </form>
+
+    <button class="switch" id="switchAuth">Hesabın yok mu? Kayıt ol</button>
+    <p id="authMessage"></p>
+  </div>
+</div>
+
+<script>
+const db = window.supabase.createClient(
+  window.SUPABASE_CONFIG.url,
+  window.SUPABASE_CONFIG.anonKey
+);
+
+let registerMode = false;
+
+const modal = document.getElementById("authModal");
+const message = document.getElementById("authMessage");
+
+const authButton = document.createElement("button");
+authButton.id = "authBtn";
+authButton.textContent = "GİRİŞ / KAYIT";
+document.querySelector("header nav").appendChild(authButton);
+
+authButton.onclick = async () => {
+  const { data } = await db.auth.getSession();
+  if (data.session) {
+    await db.auth.signOut();
+    authButton.textContent = "GİRİŞ / KAYIT";
+  } else {
+    modal.style.display = "flex";
+  }
+};
+
+document.getElementById("closeAuth").onclick = () => {
+  modal.style.display = "none";
+  message.textContent = "";
+};
+
+document.getElementById("switchAuth").onclick = () => {
+  registerMode = !registerMode;
+  document.getElementById("registerFields").style.display =
+    registerMode ? "block" : "none";
+  document.getElementById("authTitle").textContent =
+    registerMode ? "HESAP OLUŞTUR" : "HESABINA GİRİŞ YAP";
+  document.getElementById("submitAuth").textContent =
+    registerMode ? "KAYIT OL" : "GİRİŞ YAP";
+  document.getElementById("switchAuth").textContent =
+    registerMode ? "Zaten hesabın var mı? Giriş yap" : "Hesabın yok mu? Kayıt ol";
+  message.textContent = "";
+};
+
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  message.textContent = "İşlem yapılıyor...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  let result;
+
+  if (registerMode) {
+    const nickname = document.getElementById("nickname").value.trim();
+    const platform = document.getElementById("platform").value;
+    const gameId = document.getElementById("gameId").value.trim();
+
+    if (!nickname || !gameId) {
+      message.textContent = "Lütfen tüm oyuncu bilgilerini doldur.";
+      return;
+    }
+
+    result = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          nickname: nickname,
+          platform: platform,
+          game_id: gameId
+        }
+      }
+    });
+
+    if (!result.error) {
+      message.textContent = result.data.session
+        ? "Hesabın oluşturuldu! Giriş yaptın."
+        : "Kayıt başarılı! E-postana gelen onay bağlantısını kontrol et.";
+    }
+  } else {
+    result = await db.auth.signInWithPassword({ email, password });
+
+    if (!result.error) {
+      message.textContent = "Giriş başarılı! Hoş geldin.";
+    }
+  }
+
+  if (result.error) {
+    message.textContent = "Hata: " + result.error.message;
+    return;
+  }
+
+  if (result.data.session) {
+    authButton.textContent = "ÇIKIŞ YAP";
+    setTimeout(() => modal.style.display = "none", 1800);
+  }
+};
+
+db.auth.onAuthStateChange((event, session) => {
+  authButton.textContent = session ? "ÇIKIŞ YAP" : "GİRİŞ / KAYIT";
+});
+</script>
 </body>
 </html>
 ```
