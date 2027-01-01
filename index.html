@@ -5,435 +5,276 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DROPZONE | PUBG Console Community</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
 <style>
-:root{--bg:#090b0e;--panel:#11151a;--panel2:#171c22;--line:#252c34;--muted:#89939e;--white:#f4f6f8;--accent:#d8ff36;--red:#e74b4b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.topbar{height:76px;background:#0b0e12;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:50}
-.brand{font:900 30px 'Barlow Condensed';letter-spacing:2px}.brand span{color:var(--accent)}
-.nav{display:flex;gap:5px;align-items:center}
-.nav button{background:none;border:0;color:#aab2bc;padding:12px 13px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;transition:.2s}
-.nav button:hover,.nav button.active{color:var(--accent)}
-.nav button.active{border-bottom:2px solid var(--accent)}
-.account{display:flex;gap:9px;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:11px 17px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:3px;transition:.2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
-.btn.primary{background:var(--accent);color:#10130a;border-color:var(--accent)}
-.btn.primary:hover{background:#e8ff8c;color:#10130a}
-.btn.danger{border-color:#633333;color:#ff8585}
-.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#303943}
-main{max-width:1440px;margin:auto;padding:28px 5% 70px}
-.page{display:none;animation:appear .3s ease}.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.hero{min-height:430px;border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;padding:55px;background:linear-gradient(90deg,rgba(5,8,11,.98),rgba(5,8,11,.7),rgba(5,8,11,.15)),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,11,14,.8),transparent 50%);pointer-events:none}
-.hero-content{position:relative;z-index:1;max-width:650px}
-.eyebrow{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:900;text-transform:uppercase}
-.hero h1{font:900 clamp(48px,7vw,88px)/.9 'Barlow Condensed';margin:18px 0;text-transform:uppercase}
-.hero h1 span{color:var(--accent)}
-.hero p{color:#c0c7ce;line-height:1.8;max-width:510px;font-size:14px}
-.hero-actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 35px}
-.stat,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:4px}
-.stat{padding:18px 20px}.stat strong{font:800 30px 'Barlow Condensed';display:block}.stat span{font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:35px 0 16px;gap:12px}
-.section-head h2,.page-title{font:800 30px 'Barlow Condensed';text-transform:uppercase;margin:0}
-.section-head p{color:var(--muted);font-size:12px;margin:5px 0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card{overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#66743a}
-.card-cover{height:150px;background:#202831 center/cover;position:relative}
-.card-cover img{width:100%;height:100%;object-fit:cover}
-.card-body{padding:17px}
-.card h3{font:700 23px 'Barlow Condensed';margin:0 0 8px}
-.card p{color:#9ca6b0;font-size:12px;line-height:1.7}
-.tag{display:inline-block;background:#252c32;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1px;padding:6px 9px;text-transform:uppercase;margin-bottom:10px}
-.muted{color:var(--muted)}.small{font-size:11px}
-.page-title{font-size:42px;margin:8px 0}
-.page-intro{color:var(--muted);font-size:13px;margin-bottom:25px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.field{width:100%;background:#0b0f13;border:1px solid var(--line);padding:13px;color:white;border-radius:3px;outline:none}
-.field:focus{border-color:var(--accent)}
-textarea.field{min-height:110px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-group{margin-bottom:13px}.form-group label{display:block;color:#aab3bd;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
-.form-box{max-width:650px;padding:22px;background:var(--panel);border:1px solid var(--line);margin:20px 0}
-.empty{padding:35px;text-align:center;background:var(--panel);border:1px dashed #343d46;color:var(--muted);font-size:13px}
-.post{padding:19px;background:var(--panel);border:1px solid var(--line);margin-bottom:12px}
-.post-top{display:flex;gap:11px;align-items:center;margin-bottom:13px}
-.post-top img{width:40px;height:40px;object-fit:cover;border-radius:50%;background:#303943}
-.post-top strong{font-size:13px}.post-content{font-size:13px;line-height:1.8;color:#d6dbe0;white-space:pre-wrap}
-.post-image{max-width:100%;max-height:360px;object-fit:cover;margin-top:12px;border-radius:3px}
-.profile-banner{height:220px;background:linear-gradient(90deg,#171e25,#303a43);background-size:cover;background-position:center;border:1px solid var(--line)}
-.profile-main{display:flex;gap:18px;align-items:end;margin:-45px 0 22px 25px;position:relative}
-.profile-avatar{width:110px;height:110px;border:4px solid var(--bg);border-radius:50%;object-fit:cover;background:#303943}
-.profile-name{font:800 35px 'Barlow Condensed'}
-.profile-info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.info-box{padding:17px;background:var(--panel);border:1px solid var(--line)}
-.info-box span{font-size:10px;color:var(--muted);display:block;margin-bottom:7px;text-transform:uppercase}
-.info-box strong{font-size:14px}
-.team-logo{width:58px;height:58px;object-fit:contain;background:#202831;padding:6px;border-radius:4px}
-.team-heading{display:flex;gap:14px;align-items:center}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:100;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-box{width:100%;max-width:480px;max-height:90vh;overflow:auto;background:#11161c;border:1px solid #39434d;padding:25px;position:relative}
-.modal-close{position:absolute;right:16px;top:12px;background:none;border:0;color:white;font-size:25px}
-.toast{position:fixed;right:20px;bottom:20px;background:#202830;border:1px solid #46515b;padding:14px 20px;z-index:200;display:none;font-size:13px;max-width:340px}
-.toast.show{display:block;animation:appear .2s}
-footer{border-top:1px solid var(--line);padding:25px 5%;color:#77818b;font-size:11px;display:flex;justify-content:space-between;gap:15px}
-.mobile-menu{display:none}
-@media(max-width:1000px){.nav{gap:0}.nav button{padding:10px 7px;font-size:10px}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
-.topbar{height:auto;min-height:65px;padding:12px 4%;flex-wrap:wrap}.brand{font-size:26px}.nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}.nav button{white-space:nowrap}.account{margin-left:auto}
-main{padding:18px 4% 50px}.hero{padding:28px;min-height:390px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.profile-info{grid-template-columns:1fr 1fr}.page-title{font-size:35px}footer{flex-direction:column}
-}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090c0b;--panel:#111714;--panel2:#171f1a;--line:#29342c;--text:#f0f2eb;--muted:#89958b;--gold:#d4ad54;--orange:#e47736;--green:#81965c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#0b100d;position:sticky;top:0;z-index:10}
+.logo{font:900 29px 'Barlow Condensed';letter-spacing:2px;color:var(--gold)}.logo span{color:white}
+nav{display:flex;gap:22px;align-items:center}nav button{background:none;border:0;color:#aeb8ae;font-size:12px;font-weight:800;letter-spacing:.7px}nav button:hover,nav button.active{color:var(--gold)}
+.btn{background:var(--gold);color:#10130e;border:0;padding:12px 18px;font-weight:900;font-size:12px;letter-spacing:.6px;border-radius:3px}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:#263128;color:#e8ede5;border:1px solid #3a493c}.btn.orange{background:var(--orange);color:#160e09}
+.hero{min-height:470px;padding:80px 7%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(5,9,7,.98),rgba(5,9,7,.78),rgba(5,9,7,.3)),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85') center/cover;border-bottom:1px solid var(--line)}
+.hero-inner{max-width:720px}.eyebrow{font-size:11px;color:var(--gold);letter-spacing:3px;font-weight:900}.hero h1{font:900 clamp(55px,8vw,94px)/.9 'Barlow Condensed';margin:18px 0;letter-spacing:1px}.hero h1 span{color:var(--gold)}.hero p{color:#b2bdb3;line-height:1.8;max-width:550px;font-size:14px}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#0d120f}.stat{padding:22px 10px;text-align:center;border-right:1px solid var(--line)}.stat strong{display:block;font:800 30px 'Barlow Condensed';color:var(--gold)}.stat small{color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:800}
+main{max-width:1250px;margin:auto;padding:45px 25px 90px}.page{display:none}.page.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section-head h2{font:800 37px 'Barlow Condensed';margin:5px 0}.section-head p{color:var(--muted);font-size:12px;margin:0}.tag{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden}.card-body{padding:19px}.card h3{font:700 23px 'Barlow Condensed';margin:0 0 8px}.card p{font-size:12px;color:var(--muted);line-height:1.7}.card-top{height:120px;background:linear-gradient(135deg,#253328,#111713);display:flex;align-items:center;justify-content:center;font:900 48px 'Barlow Condensed';color:var(--gold);letter-spacing:4px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{font-size:9px;font-weight:800;color:#c4d0c4;background:#202a22;border:1px solid #354238;padding:6px 8px;border-radius:2px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.field{background:#0e1410;color:white;border:1px solid var(--line);padding:12px;border-radius:3px;outline:none;min-width:0}.field:focus{border-color:var(--gold)}.toolbar .field{flex:1;min-width:170px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}.formbox{max-width:700px;background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:5px}.formbox label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:7px}.formbox input,.formbox textarea,.formbox select{width:100%;margin-bottom:14px}.formbox textarea{min-height:90px;resize:vertical}
+.empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);font-size:13px}
+.news-cover{height:140px;background:linear-gradient(120deg,#253327,#121914);display:flex;align-items:center;justify-content:center;color:var(--gold);font:800 28px 'Barlow Condensed'}
+.notice{background:#171d16;border-left:3px solid var(--gold);padding:14px 17px;color:#bdc7bb;font-size:12px;line-height:1.7;margin-bottom:20px}
+footer{border-top:1px solid var(--line);padding:30px 5%;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modalbox{background:#111914;border:1px solid #39463a;padding:25px;width:min(430px,100%);border-radius:5px}.modalbox h2{font:800 30px 'Barlow Condensed';margin-top:0}.modalbox input{width:100%;margin:7px 0 14px}.close{float:right;background:none;border:0;color:white;font-size:22px}
+.admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+@media(max-width:850px){nav{gap:10px}nav button{font-size:10px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.top{height:auto;min-height:70px;padding:15px;align-items:flex-start;gap:12px;flex-direction:column}nav{width:100%;overflow:auto;padding:5px 0 8px}nav button{white-space:nowrap}.hero{padding:60px 7%;min-height:400px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}main{padding:30px 15px 60px}footer{gap:15px;flex-direction:column}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#" onclick="go('home')">DROP<span>ZONE</span></a>
-  <nav class="nav">
-    <button class="active" data-page="home" onclick="go('home')">Ana Sayfa</button>
-    <button data-page="news" onclick="go('news')">Haberler</button>
-    <button data-page="tournaments" onclick="go('tournaments')">Turnuvalar</button>
-    <button data-page="teams" onclick="go('teams')">Takımlar</button>
-    <button data-page="players" onclick="go('players')">Oyuncular</button>
-    <button data-page="community" onclick="go('community')">Topluluk</button>
-    <button data-page="market" onclick="go('market')">Oyuncu / Takım Bul</button>
+<header class="top">
+  <div class="logo">DROP<span>ZONE</span></div>
+  <nav id="nav">
+    <button class="active" data-page="home">ANA SAYFA</button>
+    <button data-page="players">OYUNCULAR</button>
+    <button data-page="teams">TAKIMLAR</button>
+    <button data-page="recruit">İLANLAR</button>
+    <button data-page="tournaments">TURNUVALAR</button>
+    <button data-page="news">HABERLER</button>
   </nav>
-  <div class="account" id="accountArea">
-    <button class="btn" onclick="openAuth('login')">Giriş</button>
-    <button class="btn primary" onclick="openAuth('signup')">Kayıt Ol</button>
-  </div>
+  <button class="btn" id="accountBtn">GİRİŞ / KAYIT</button>
 </header>
 
+<section class="hero" id="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">PUBG CONSOLE COMMUNITY</div>
+  <h1>DROP IN.<br><span>STAND OUT.</span></h1>
+  <p>PUBG Console oyuncuları, takımlar ve rekabetçi topluluklar için yeni buluşma noktası. Takımını kur, oyuncunu bul ve turnuvalarda yerini al.</p>
+  <div class="hero-actions">
+   <button class="btn" onclick="showPage('teams')">TAKIMLARI KEŞFET</button>
+   <button class="btn secondary" onclick="showPage('tournaments')">TURNUVALARI GÖR</button>
+  </div>
+ </div>
+</section>
+
+<div class="stats" id="stats">
+ <div class="stat"><strong id="playerCount">0</strong><small>OYUNCU</small></div>
+ <div class="stat"><strong id="teamCount">0</strong><small>TAKIM</small></div>
+ <div class="stat"><strong id="listingCount">0</strong><small>AKTİF İLAN</small></div>
+ <div class="stat"><strong id="tournamentCount">0</strong><small>TURNUVA</small></div>
+</div>
+
 <main>
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">THE CONSOLE BATTLEGROUNDS COMMUNITY</div>
-      <h1>YOUR GAME.<br><span>YOUR TEAM.</span><br>YOUR LEGACY.</h1>
-      <p>PUBG Console dünyasının oyuncularını, takımlarını ve turnuvalarını tek bir toplulukta buluşturuyoruz. Takımını kur, oyuncunu bul, mücadeleye katıl.</p>
-      <div class="hero-actions">
-        <button class="btn primary" onclick="go('tournaments')">Turnuvaları keşfet ↗</button>
-        <button class="btn" onclick="go('market')">Takım / Oyuncu bul</button>
-      </div>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><strong id="statPlayers">—</strong><span>Oyuncular</span></div>
-    <div class="stat"><strong id="statTeams">—</strong><span>Takımlar</span></div>
-    <div class="stat"><strong id="statTournaments">—</strong><span>Turnuvalar</span></div>
-    <div class="stat"><strong>XB / PS</strong><span>Platformlar</span></div>
-  </div>
-  <div class="section-head"><div><h2>Son Haberler</h2><p>Topluluktan ve rekabet sahnesinden gelişmeler.</p></div><button class="btn" onclick="go('news')">Tüm haberler →</button></div>
-  <div class="grid" id="homeNews"></div>
-  <div class="section-head"><div><h2>Öne Çıkan Takımlar</h2><p>Savaş alanında yerini alan ekipler.</p></div><button class="btn" onclick="go('teams')">Tüm takımlar →</button></div>
-  <div class="grid" id="homeTeams"></div>
-  <div class="section-head"><div><h2>Topluluktan</h2><p>Oyuncuların son paylaşımları.</p></div><button class="btn" onclick="go('community')">Topluluğa katıl →</button></div>
-  <div id="homePosts"></div>
+<section class="page active" id="home">
+ <div class="section-head"><div><div class="tag">COMMUNITY HUB</div><h2>TOPLULUĞA KATIL</h2><p>Rekabetçi PUBG Console dünyasında yerini al.</p></div><button class="btn secondary" onclick="showPage('recruit')">İLANLARA GİT →</button></div>
+ <div class="grid">
+  <div class="card"><div class="card-top">01 / PLAYERS</div><div class="card-body"><h3>OYUNCUNU BUL</h3><p>Platformuna ve oyun tarzına uygun oyuncuları keşfet. Kendine takım ara veya takımına yeni oyuncular kat.</p><button class="btn secondary" onclick="showPage('players')">OYUNCULARI GÖR</button></div></div>
+  <div class="card"><div class="card-top">02 / TEAMS</div><div class="card-body"><h3>TAKIMINI KUR</h3><p>Kendi takımını oluştur, logonu ekle, kadronu yönet ve topluluğa kendini göster.</p><button class="btn secondary" onclick="showPage('teams')">TAKIMLARI GÖR</button></div></div>
+  <div class="card"><div class="card-top">03 / EVENTS</div><div class="card-body"><h3>REKABETE KATIL</h3><p>Yaklaşan turnuvaları takip et. Takımınla birlikte mücadele et ve başarılarını sergile.</p><button class="btn secondary" onclick="showPage('tournaments')">TURNUVALARI GÖR</button></div></div>
+ </div>
+ <div style="margin-top:40px" class="section-head"><div><div class="tag">LATEST UPDATES</div><h2>SON HABERLER</h2></div><button class="btn secondary" onclick="showPage('news')">TÜM HABERLER</button></div>
+ <div class="grid" id="homeNews"></div>
 </section>
 
-<section id="news" class="page">
-  <div class="eyebrow">DROPZONE MEDIA</div><h1 class="page-title">HABER MERKEZİ</h1>
-  <p class="page-intro">PUBG Console dünyasından haberler, duyurular ve gelişmeler.</p>
-  <div id="newsAdmin"></div><div class="grid" id="newsList"></div>
+<section class="page" id="players">
+ <div class="section-head"><div><div class="tag">PLAYER DATABASE</div><h2>OYUNCULAR</h2><p>Topluluğa katılan oyuncuları keşfet.</p></div></div>
+ <div class="toolbar"><input class="field" id="playerSearch" placeholder="Oyuncu ara..." oninput="renderPlayers()"><select class="field" id="playerPlatform" onchange="renderPlayers()"><option value="">Tüm platformlar</option><option>Xbox</option><option>PlayStation</option></select></div>
+ <div class="grid" id="playersGrid"></div>
 </section>
 
-<section id="tournaments" class="page">
-  <div class="eyebrow">COMPETE TO WIN</div><h1 class="page-title">TURNUVALAR</h1>
-  <p class="page-intro">Devam eden, kayıtları açık ve tamamlanmış turnuvaları keşfet.</p>
-  <div id="tournamentAdmin"></div><div class="grid" id="tournamentList"></div>
+<section class="page" id="teams">
+ <div class="section-head"><div><div class="tag">TEAM DIRECTORY</div><h2>TAKIMLAR</h2><p>Topluluğun takımlarını incele.</p></div><button class="btn" onclick="openModal('teamModal')">+ TAKIM OLUŞTUR</button></div>
+ <div class="toolbar"><input class="field" id="teamSearch" placeholder="Takım ara..." oninput="renderTeams()"></div>
+ <div class="grid" id="teamsGrid"></div>
 </section>
 
-<section id="teams" class="page">
-  <div class="eyebrow">FIND YOUR SQUAD</div><h1 class="page-title">TAKIMLAR</h1>
-  <p class="page-intro">Topluluğun takımlarını keşfet, kadroları incele ve kendi ekibini kur.</p>
-  <div class="toolbar"><input class="field" id="teamSearch" placeholder="Takım adı veya etiketi ara..." oninput="renderTeams()"><button class="btn primary" onclick="openTeamForm()">+ Takım oluştur</button></div>
-  <div id="teamForm"></div><div class="grid" id="teamList"></div>
+<section class="page" id="recruit">
+ <div class="section-head"><div><div class="tag">RECRUITMENT CENTER</div><h2>OYUNCU / TAKIM İLANLARI</h2><p>Oyuncular ve takımlar burada birbirini bulur.</p></div><button class="btn" onclick="openModal('listingModal')">+ İLAN OLUŞTUR</button></div>
+ <div class="toolbar"><select class="field" id="listingType" onchange="renderListings()"><option value="">Tüm ilanlar</option><option value="Oyuncu arıyoruz">Oyuncu arıyoruz</option><option value="Takım arıyorum">Takım arıyorum</option></select><input class="field" id="listingSearch" placeholder="İlanlarda ara..." oninput="renderListings()"></div>
+ <div class="grid" id="listingsGrid"></div>
 </section>
 
-<section id="players" class="page">
-  <div class="eyebrow">MEET THE PLAYERS</div><h1 class="page-title">OYUNCULAR</h1>
-  <p class="page-intro">Oyuncuları keşfet. Oyun tarzını, platformunu ve profillerini incele.</p>
-  <div class="toolbar"><input class="field" id="playerSearch" placeholder="Oyuncu veya PUBG ID ara..." oninput="renderPlayers()"></div>
-  <div class="grid" id="playerList"></div>
+<section class="page" id="tournaments">
+ <div class="section-head"><div><div class="tag">COMPETITIVE EVENTS</div><h2>TURNUVALAR</h2><p>Etkinlikleri takip et, takımınla mücadele et.</p></div></div>
+ <div class="grid" id="tournamentsGrid"></div>
 </section>
 
-<section id="community" class="page">
-  <div class="eyebrow">COMMUNITY FEED</div><h1 class="page-title">TOPLULUK</h1>
-  <p class="page-intro">Paylaş, tartış, ekip arkadaşlarını bul. PUBG Console topluluğunun buluşma noktası.</p>
-  <div class="form-box">
-    <h3 style="font:700 24px 'Barlow Condensed';margin-top:0">NE DÜŞÜNÜYORSUN?</h3>
-    <div class="form-group"><select class="field" id="postType"><option value="general">Genel paylaşım</option><option value="player_searching">Takım arıyorum</option><option value="team_searching">Oyuncu arıyoruz</option></select></div>
-    <div class="form-group"><input class="field" id="postTitle" placeholder="Başlık (isteğe bağlı)"></div>
-    <div class="form-group"><textarea class="field" id="postContent" placeholder="Kendini veya aradığın oyuncuyu / takımı anlat..."></textarea></div>
-    <div class="form-group"><label>Görsel (isteğe bağlı)</label><input class="field" id="postImage" type="file" accept="image/*"></div>
-    <button class="btn primary" onclick="createPost()">Paylaş ↗</button>
-  </div>
-  <div id="communityFeed"></div>
+<section class="page" id="news">
+ <div class="section-head"><div><div class="tag">COMMUNITY NEWS</div><h2>HABERLER & DUYURULAR</h2><p>Platformdaki son gelişmeler.</p></div></div>
+ <div class="grid" id="newsGrid"></div>
 </section>
 
-<section id="market" class="page">
-  <div class="eyebrow">BUILD YOUR NEXT SQUAD</div><h1 class="page-title">OYUNCU & TAKIM BUL</h1>
-  <p class="page-intro">Kendine takım mı arıyorsun? Kadrona oyuncu mu lazım? Doğru yerdesin.</p>
-  <div class="grid">
-    <div class="card"><div class="card-cover" style="background-image:linear-gradient(0deg,#11151a,#202a32),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><span class="tag">PLAYER SEARCH</span><h3>TAKIMINI BUL</h3><p>Oyuncu olarak kendini tanıt, platformunu ve oyun tarzını paylaş. Sana uygun takımların dikkatini çek.</p><button class="btn primary" onclick="openMarketPost('player_searching')">Takım arıyorum ↗</button></div></div>
-    <div class="card"><div class="card-cover" style="background-image:linear-gradient(0deg,#11151a,#202a32),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><span class="tag">TEAM RECRUITMENT</span><h3>OYUNCU BUL</h3><p>Takımını tanıt, aradığın pozisyonları ve oyuncu özelliklerini paylaş. Kadronu tamamla.</p><button class="btn primary" onclick="openMarketPost('team_searching')">Oyuncu arıyoruz ↗</button></div></div>
-  </div>
-  <div class="section-head"><div><h2>Oyuncu Arayanlar</h2><p>Yeni bir ekip arayan oyuncular.</p></div></div><div id="marketPlayers"></div>
-  <div class="section-head"><div><h2>Kadro Arayan Takımlar</h2><p>Yeni oyuncular arayan takımlar.</p></div></div><div id="marketTeams"></div>
+<section class="page" id="profile">
+ <div class="section-head"><div><div class="tag">PLAYER IDENTITY</div><h2>PROFİLİM</h2></div></div>
+ <div class="formbox" id="profileBox"></div>
 </section>
 
-<section id="profile" class="page">
-  <div class="eyebrow">PLAYER IDENTITY</div><h1 class="page-title">PROFİLİM</h1>
-  <div id="profileContent"></div>
-</section>
-
-<section id="teamDetail" class="page">
-  <button class="btn" onclick="go('teams')">← Takımlara dön</button><div id="teamDetailContent"></div>
+<section class="page" id="admin">
+ <div class="section-head"><div><div class="tag">CONTROL CENTER</div><h2>YÖNETİM PANELİ</h2><p>Demo yönetim ekranı. Gerçek yetkilendirme henüz bağlı değil.</p></div></div>
+ <div class="notice">Bu panel şu an yalnızca arayüz prototipidir. Gerçek yönetici yetkileri ve güvenli erişim Supabase tarafında kurulacak.</div>
+ <div class="admin-tabs"><button class="btn secondary" onclick="openModal('tournamentModal')">+ TURNUVA EKLE</button><button class="btn secondary" onclick="openModal('newsModal')">+ HABER YAYINLA</button><button class="btn secondary" onclick="resetDemo()">DEMO VERİLERİNİ SIFIRLA</button></div>
+ <div class="grid" id="adminSummary"></div>
+ <h3 style="font:700 24px 'Barlow Condensed';margin-top:35px">SON İLANLAR</h3><div id="adminListings"></div>
 </section>
 </main>
 
-<footer><div><strong class="brand">DROP<span>ZONE</span></strong><p>PUBG CONSOLE COMMUNITY</p></div><div>Xbox • PlayStation • Community • Competitive</div><div>© 2026 DROPZONE</div></footer>
+<footer><div class="logo">DROP<span>ZONE</span></div><div>PUBG CONSOLE COMMUNITY PLATFORM</div><div>UNOFFICIAL COMMUNITY PROJECT</div></footer>
 
-<div class="modal" id="authModal">
- <div class="modal-box">
-  <button class="modal-close" onclick="closeModal('authModal')">×</button>
-  <div class="eyebrow">JOIN THE COMMUNITY</div><h2 class="page-title" id="authTitle">GİRİŞ YAP</h2>
-  <div id="signupFields" style="display:none">
-   <div class="form-group"><label>Kullanıcı adı</label><input class="field" id="authUsername" placeholder="beratyusx"></div>
-   <div class="form-group"><label>Takma ad</label><input class="field" id="authNickname" placeholder="Oyunda görünen adın"></div>
-   <div class="form-group"><label>PUBG ID</label><input class="field" id="authGameId" placeholder="PUBG oyun içi adın"></div>
-   <div class="form-group"><label>Platform</label><select class="field" id="authPlatform"><option>Xbox</option><option>PlayStation</option></select></div>
-  </div>
-  <div class="form-group"><label>E-posta</label><input class="field" id="authEmail" type="email" placeholder="mail@adresin.com"></div>
-  <div class="form-group"><label>Şifre</label><input class="field" id="authPassword" type="password" placeholder="Şifren"></div>
-  <button class="btn primary" style="width:100%" id="authSubmit" onclick="submitAuth()">Giriş yap</button>
-  <p class="small muted" id="authSwitch" style="text-align:center;margin-top:18px">Hesabın yok mu? <a href="#" style="color:var(--accent)" onclick="openAuth('signup');return false">Kayıt ol</a></p>
- </div>
-</div>
+<!-- GİRİŞ / KAYIT -->
+<div class="modal" id="authModal"><div class="modalbox"><button class="close" onclick="closeModal('authModal')">×</button><div class="tag">WELCOME TO DROPZONE</div><h2>HESABINA GİRİŞ YAP</h2>
+<label>E-POSTA</label><input class="field" id="authEmail" type="email" placeholder="ornek@mail.com">
+<label>ŞİFRE</label><input class="field" id="authPassword" type="password" placeholder="Şifren">
+<label>KULLANICI ADI (KAYIT İÇİN)</label><input class="field" id="authName" placeholder="Oyuncu adın">
+<label>PLATFORM</label><select class="field" id="authPlatform" style="width:100%"><option>Xbox</option><option>PlayStation</option></select>
+<div style="display:flex;gap:10px;margin-top:15px"><button class="btn" onclick="registerUser()">KAYIT OL</button><button class="btn secondary" onclick="loginUser()">GİRİŞ YAP</button></div>
+<p style="font-size:10px;color:var(--muted)">Şimdilik demo hesap sistemi. Gerçek e-posta doğrulaması ve güvenli oturum henüz aktif değil.</p></div></div>
 
-<div class="modal" id="teamModal">
- <div class="modal-box">
-  <button class="modal-close" onclick="closeModal('teamModal')">×</button>
-  <div class="eyebrow">CREATE YOUR SQUAD</div><h2 class="page-title">TAKIM OLUŞTUR</h2>
-  <div class="form-group"><label>Takım adı</label><input class="field" id="newTeamName" placeholder="Takım adı"></div>
-  <div class="form-group"><label>Takım etiketi</label><input class="field" id="newTeamTag" maxlength="8" placeholder="TAG"></div>
-  <div class="form-group"><label>Açıklama</label><textarea class="field" id="newTeamDescription" placeholder="Takımını tanıt..."></textarea></div>
-  <div class="form-group"><label>Takım logosu</label><input class="field" id="newTeamLogo" type="file" accept="image/*"></div>
-  <button class="btn primary" style="width:100%" onclick="createTeam()">Takımı oluştur</button>
- </div>
-</div>
-<div class="toast" id="toast"></div>
+<!-- TAKIM OLUŞTUR -->
+<div class="modal" id="teamModal"><div class="modalbox"><button class="close" onclick="closeModal('teamModal')">×</button><h2>TAKIM OLUŞTUR</h2>
+<label>TAKIM ADI</label><input class="field" id="newTeamName" placeholder="Takımının adı">
+<label>TAKIM KISALTMASI</label><input class="field" id="newTeamTag" placeholder="Örn. DZ">
+<label>PLATFORM</label><select class="field" id="newTeamPlatform" style="width:100%"><option>Xbox</option><option>PlayStation</option><option>Cross-platform</option></select>
+<label>AÇIKLAMA</label><textarea class="field" id="newTeamDesc" style="width:100%" placeholder="Takımını tanıt..."></textarea>
+<button class="btn" onclick="createTeam()">TAKIMI OLUŞTUR</button></div></div>
+
+<!-- İLAN OLUŞTUR -->
+<div class="modal" id="listingModal"><div class="modalbox"><button class="close" onclick="closeModal('listingModal')">×</button><h2>İLAN OLUŞTUR</h2>
+<label>İLAN TÜRÜ</label><select class="field" id="newListingType" style="width:100%"><option>Oyuncu arıyoruz</option><option>Takım arıyorum</option></select>
+<label>BAŞLIK</label><input class="field" id="newListingTitle" placeholder="İlan başlığı">
+<label>PLATFORM</label><select class="field" id="newListingPlatform" style="width:100%"><option>Xbox</option><option>PlayStation</option><option>Cross-platform</option></select>
+<label>AÇIKLAMA</label><textarea class="field" id="newListingDesc" style="width:100%" placeholder="Aradığın özellikleri yaz..."></textarea>
+<button class="btn" onclick="createListing()">İLANI YAYINLA</button></div></div>
+
+<!-- TURNUVA EKLE -->
+<div class="modal" id="tournamentModal"><div class="modalbox"><button class="close" onclick="closeModal('tournamentModal')">×</button><h2>TURNUVA OLUŞTUR</h2>
+<label>TURNUVA ADI</label><input class="field" id="newTournamentName" placeholder="Turnuva adı">
+<label>TARİH</label><input class="field" id="newTournamentDate" type="date">
+<label>FORMAT</label><input class="field" id="newTournamentFormat" placeholder="Örn. Squad / TPP">
+<label>AÇIKLAMA</label><textarea class="field" id="newTournamentDesc" style="width:100%"></textarea>
+<button class="btn" onclick="createTournament()">TURNUVAYI EKLE</button></div></div>
+
+<!-- HABER EKLE -->
+<div class="modal" id="newsModal"><div class="modalbox"><button class="close" onclick="closeModal('newsModal')">×</button><h2>HABER YAYINLA</h2>
+<label>BAŞLIK</label><input class="field" id="newNewsTitle" placeholder="Haber başlığı">
+<label>KATEGORİ</label><select class="field" id="newNewsCategory" style="width:100%"><option>Duyuru</option><option>Turnuva</option><option>Topluluk</option></select>
+<label>İÇERİK</label><textarea class="field" id="newNewsBody" style="width:100%" placeholder="Haber içeriği..."></textarea>
+<button class="btn" onclick="createNews()">YAYINLA</button></div></div>
 
 <script>
-const cfg=window.SUPABASE_CONFIG;
-if(!cfg?.url||!cfg?.anonKey){alert("Supabase ayarları bulunamadı. supabase-config.js dosyanı kontrol et.");}
-const db=window.supabase.createClient(cfg.url,cfg.anonKey);
-let currentUser=null,currentProfile=null,isAdmin=false;
-let teams=[],players=[],news=[],posts=[],tournaments=[];
-
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3500)}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function go(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const target=document.getElementById(page);if(target)target.classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+const KEY='dropzone_demo_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ users:[],teams:[],listings:[],
+ tournaments:[{name:'DROPZONE COMMUNITY CUP',date:'Yakında açıklanacak',format:'Squad / Console',desc:'İlk topluluk turnuvası için hazırlıklar sürüyor.',status:'Yakında'}],
+ news:[{title:'DROPZONE yakında açılıyor',category:'Duyuru',body:'PUBG Console topluluğu için yeni buluşma noktası hazırlanıyor.',date:new Date().toLocaleDateString('tr-TR')}]
+};
+let currentUser=JSON.parse(sessionStorage.getItem('dz_user')||'null');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+ document.getElementById('hero').style.display=id==='home'?'flex':'none';
+ document.getElementById('stats').style.display=id==='home'?'grid':'none';
  window.scrollTo({top:0,behavior:'smooth'});
- if(page==='profile')renderProfile();
+ if(id==='profile')renderProfile();
 }
-function openAuth(mode){closeModal('teamModal');document.getElementById('authModal').classList.add('show');const signup=mode==='signup';document.getElementById('signupFields').style.display=signup?'block':'none';document.getElementById('authTitle').textContent=signup?'HESAP OLUŞTUR':'GİRİŞ YAP';document.getElementById('authSubmit').textContent=signup?'Kayıt ol':'Giriş yap';document.getElementById('authSwitch').innerHTML=signup?'Zaten hesabın var mı? <a href="#" style="color:var(--accent)" onclick="openAuth(\\'login\\');return false">Giriş yap</a>':'Hesabın yok mu? <a href="#" style="color:var(--accent)" onclick="openAuth(\\'signup\\');return false">Kayıt ol</a>'}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function openModal(id){document.getElementById(id).classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
-async function submitAuth(){
- const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
- const signup=document.getElementById('signupFields').style.display!=='none';
- if(!email||!password)return toast('E-posta ve şifre gerekli.');
- const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='İşleniyor...';
- let result;
- if(signup){
-  const username=document.getElementById('authUsername').value.trim();
-  const nickname=document.getElementById('authNickname').value.trim();
-  const game_id=document.getElementById('authGameId').value.trim();
-  const platform=document.getElementById('authPlatform').value;
-  if(!username||!nickname){toast('Kullanıcı adı ve takma ad gerekli.');btn.disabled=false;btn.textContent='Kayıt ol';return}
-  result=await db.auth.signUp({email,password,options:{data:{username,nickname,game_id,platform}}});
- }else result=await db.auth.signInWithPassword({email,password});
- btn.disabled=false;btn.textContent=signup?'Kayıt ol':'Giriş yap';
- if(result.error)return toast(result.error.message);
- if(signup&&!result.data.session){closeModal('authModal');return toast('Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısına tıkla.')}
- closeModal('authModal');toast(signup?'Hesap oluşturuldu.':'Giriş başarılı.');await loadAll();
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function registerUser(){
+ const email=document.getElementById('authEmail').value.trim().toLowerCase(),pass=document.getElementById('authPassword').value,name=document.getElementById('authName').value.trim(),platform=document.getElementById('authPlatform').value;
+ if(!email||!pass||!name)return alert('Lütfen tüm alanları doldur.');
+ if(db.users.some(u=>u.email===email))return alert('Bu e-posta zaten kayıtlı.');
+ const user={email,pass,name,platform,bio:'',joined:new Date().toLocaleDateString('tr-TR')};
+ db.users.push(user);currentUser=user;sessionStorage.setItem('dz_user',JSON.stringify(user));save();closeModal('authModal');updateAccount();
 }
-async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;await loadAll();go('home');toast('Çıkış yapıldı.')}
-async function uploadFile(file,folder){
- if(!file)return null;
- if(!file.type.startsWith('image/'))throw new Error('Yalnızca görsel yükleyebilirsin.');
- if(file.size>5*1024*1024)throw new Error('Görsel en fazla 5 MB olabilir.');
- const path=currentUser.id+'/'+folder+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
- const {error}=await db.storage.from('community-media').upload(path,file,{upsert:true});
- if(error)throw error;
- return db.storage.from('community-media').getPublicUrl(path).data.publicUrl;
+function loginUser(){
+ const email=document.getElementById('authEmail').value.trim().toLowerCase(),pass=document.getElementById('authPassword').value;
+ const user=db.users.find(u=>u.email===email&&u.pass===pass);
+ if(!user)return alert('Giriş bilgileri hatalı veya hesap bulunamadı.');
+ currentUser=user;sessionStorage.setItem('dz_user',JSON.stringify(user));closeModal('authModal');updateAccount();
 }
-async function loadAll(){
- const {data:{user}}=await db.auth.getUser();currentUser=user||null;currentProfile=null;isAdmin=false;
- if(currentUser){
-  const p=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
-  currentProfile=p.data;
-  const a=await db.rpc('is_site_admin');isAdmin=!!a.data;
- }
- const [t,p,n,po,to]=await Promise.all([
-  db.from('teams').select('*').order('name'),
-  db.from('profiles').select('*').order('created_at',{ascending:false}),
-  db.from('news').select('*').eq('is_published',true).order('created_at',{ascending:false}),
-  db.from('community_posts').select('*').order('created_at',{ascending:false}).limit(60),
-  db.from('tournaments').select('*').order('created_at',{ascending:false})
- ]);
- teams=t.data||[];players=p.data||[];news=n.data||[];posts=po.data||[];tournaments=to.data||[];
- updateAccount();renderHome();renderNews();renderTeams();renderPlayers();renderCommunity();renderTournaments();renderMarket();renderNewsAdmin();renderTournamentAdmin();
-}
+function logout(){currentUser=null;sessionStorage.removeItem('dz_user');updateAccount();showPage('home')}
 function updateAccount(){
- const el=document.getElementById('accountArea');
- if(!currentUser){el.innerHTML='<button class="btn" onclick="openAuth(\\'login\\')">Giriş</button><button class="btn primary" onclick="openAuth(\\'signup\\')">Kayıt Ol</button>';return}
- const avatar=currentProfile?.avatar_url||'';
- el.innerHTML=`<button class="btn" onclick="go('profile')">Profilim</button><img class="avatar" src="${esc(avatar||'https://placehold.co/80x80/202831/ffffff?text=U')}" onerror="this.src='https://placehold.co/80x80/202831/ffffff?text=U'"><button class="btn" onclick="logout()">Çıkış</button>`;
+ const b=document.getElementById('accountBtn');
+ if(currentUser){b.textContent=currentUser.name.toUpperCase();b.onclick=()=>showPage('profile')}
+ else{b.textContent='GİRİŞ / KAYIT';b.onclick=()=>openModal('authModal')}
 }
-function renderHome(){
- document.getElementById('statPlayers').textContent=players.length;
- document.getElementById('statTeams').textContent=teams.length;
- document.getElementById('statTournaments').textContent=tournaments.length;
- document.getElementById('homeNews').innerHTML=news.slice(0,3).map(newsCard).join('')||'<div class="empty">Henüz haber yayınlanmadı.</div>';
- document.getElementById('homeTeams').innerHTML=teams.slice(0,3).map(teamCard).join('')||'<div class="empty">Henüz takım yok.</div>';
- document.getElementById('homePosts').innerHTML=posts.slice(0,2).map(postCard).join('')||'<div class="empty">Henüz paylaşım yok.</div>';
+function requireLogin(){if(!currentUser){openModal('authModal');return false}return true}
+function createTeam(){
+ if(!requireLogin())return;
+ const name=document.getElementById('newTeamName').value.trim(),tag=document.getElementById('newTeamTag').value.trim();
+ if(!name||!tag)return alert('Takım adı ve kısaltma gerekli.');
+ if(db.teams.some(t=>t.name.toLowerCase()===name.toLowerCase()))return alert('Bu takım adı kullanılıyor.');
+ db.teams.push({name,tag:tag.toUpperCase(),platform:document.getElementById('newTeamPlatform').value,desc:document.getElementById('newTeamDesc').value,owner:currentUser.name,members:[currentUser.name],date:new Date().toLocaleDateString('tr-TR')});
+ save();closeModal('teamModal');showPage('teams');
 }
-function newsCard(n){return `<article class="card"><div class="card-cover">${n.cover_url?`<img src="${esc(n.cover_url)}">`:''}</div><div class="card-body"><span class="tag">${esc(n.category||'Haber')}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||n.content||'')}</p><span class="small muted">${new Date(n.created_at).toLocaleDateString('tr-TR')}</span></div></article>`}
-function renderNews(){document.getElementById('newsList').innerHTML=news.map(newsCard).join('')||'<div class="empty">Henüz yayınlanmış haber bulunmuyor.</div>'}
-function renderNewsAdmin(){
- const el=document.getElementById('newsAdmin');if(!isAdmin){el.innerHTML='';return}
- el.innerHTML=`<div class="form-box"><h3>YENİ HABER YAYINLA</h3><div class="form-group"><label>Başlık</label><input id="newsTitle" class="field"></div><div class="form-group"><label>Kategori</label><input id="newsCategory" class="field" placeholder="Turnuva, Duyuru, Güncelleme..."></div><div class="form-group"><label>Kısa açıklama</label><input id="newsSummary" class="field"></div><div class="form-group"><label>Haber içeriği</label><textarea id="newsContent" class="field"></textarea></div><div class="form-group"><label>Kapak görseli</label><input id="newsImage" type="file" accept="image/*" class="field"></div><button class="btn primary" onclick="createNews()">Haberi yayınla</button></div>`;
+function createListing(){
+ if(!requireLogin())return;
+ const title=document.getElementById('newListingTitle').value.trim(),desc=document.getElementById('newListingDesc').value.trim();
+ if(!title||!desc)return alert('Başlık ve açıklama gerekli.');
+ db.listings.unshift({type:document.getElementById('newListingType').value,title,platform:document.getElementById('newListingPlatform').value,desc,owner:currentUser.name,date:new Date().toLocaleDateString('tr-TR')});
+ save();closeModal('listingModal');showPage('recruit');
 }
-async function createNews(){
- if(!isAdmin)return toast('Bu işlem için yönetici yetkisi gerekli.');
- try{
-  const title=document.getElementById('newsTitle').value.trim();if(!title)return toast('Haber başlığı gerekli.');
-  const file=document.getElementById('newsImage').files[0];const cover_url=file?await uploadFile(file,'news'):null;
-  const {error}=await db.from('news').insert({title,category:document.getElementById('newsCategory').value||'Genel',summary:document.getElementById('newsSummary').value,content:document.getElementById('newsContent').value,cover_url,is_published:true,created_by:currentUser.id});
-  if(error)throw error;toast('Haber yayınlandı.');await loadAll();
- }catch(e){toast(e.message)}
+function createTournament(){
+ const name=document.getElementById('newTournamentName').value.trim();if(!name)return alert('Turnuva adı gerekli.');
+ db.tournaments.unshift({name,date:document.getElementById('newTournamentDate').value||'Tarih açıklanacak',format:document.getElementById('newTournamentFormat').value||'Açıklanacak',desc:document.getElementById('newTournamentDesc').value,status:'Kayıt bekleniyor'});
+ save();closeModal('tournamentModal');
 }
-function teamCard(t){
- return `<article class="card"><div class="card-body"><div class="team-heading">${t.logo_url?`<img class="team-logo" src="${esc(t.logo_url)}">`:'<div class="team-logo">⚔</div>'}<div><span class="tag">${esc(t.tag||'TEAM')}</span><h3>${esc(t.name)}</h3></div></div><p>${esc(t.description||'Bu takım henüz açıklama eklememiş.')}</p><button class="btn" onclick="showTeam('${t.id}')">Takımı incele →</button></div></article>`;
+function createNews(){
+ const title=document.getElementById('newNewsTitle').value.trim(),body=document.getElementById('newNewsBody').value.trim();if(!title||!body)return alert('Başlık ve içerik gerekli.');
+ db.news.unshift({title,category:document.getElementById('newNewsCategory').value,body,date:new Date().toLocaleDateString('tr-TR')});
+ save();closeModal('newsModal');
+}
+function renderPlayers(){
+ const q=(document.getElementById('playerSearch')?.value||'').toLowerCase(),p=document.getElementById('playerPlatform')?.value||'';
+ const arr=db.users.filter(u=>(u.name.toLowerCase().includes(q))&&(!p||u.platform===p));
+ document.getElementById('playersGrid').innerHTML=arr.length?arr.map(u=>`<div class="card"><div class="card-top">PLAYER</div><div class="card-body"><h3>${safe(u.name)}</h3><div class="meta"><span class="pill">${safe(u.platform)}</span><span class="pill">OYUNCU</span></div><p>${safe(u.bio||'Henüz profil açıklaması eklenmemiş.')}</p></div></div>`).join(''):'<div class="empty">Henüz listelenecek oyuncu yok.</div>';
 }
 function renderTeams(){
  const q=(document.getElementById('teamSearch')?.value||'').toLowerCase();
- document.getElementById('teamList').innerHTML=teams.filter(t=>(t.name+' '+(t.tag||'')).toLowerCase().includes(q)).map(teamCard).join('')||'<div class="empty">Aramana uygun takım bulunamadı.</div>';
+ const arr=db.teams.filter(t=>t.name.toLowerCase().includes(q)||t.tag.toLowerCase().includes(q));
+ document.getElementById('teamsGrid').innerHTML=arr.length?arr.map(t=>`<div class="card"><div class="card-top">${safe(t.tag)}</div><div class="card-body"><h3>${safe(t.name)}</h3><div class="meta"><span class="pill">${safe(t.platform)}</span><span class="pill">${t.members.length} OYUNCU</span></div><p>${safe(t.desc||'Takım açıklaması eklenmemiş.')}</p><p>Kurucu: ${safe(t.owner)}</p></div></div>`).join(''):'<div class="empty">Henüz takım oluşturulmamış. İlk takımı sen kur!</div>';
 }
-function openTeamForm(){if(!currentUser)return openAuth('login');document.getElementById('teamModal').classList.add('show')}
-async function createTeam(){
- try{
-  const name=document.getElementById('newTeamName').value.trim(),tag=document.getElementById('newTeamTag').value.trim();
-  if(!name)return toast('Takım adı gerekli.');
-  const file=document.getElementById('newTeamLogo').files[0];const logo_url=file?await uploadFile(file,'team-logos'):null;
-  const {data,error}=await db.from('teams').insert({name,tag,description:document.getElementById('newTeamDescription').value,logo_url,captain_id:currentUser.id}).select().single();
-  if(error)throw error;
-  await db.from('team_members').insert({team_id:data.id,player_id:currentUser.id,role:'captain'});
-  closeModal('teamModal');toast('Takımın oluşturuldu!');await loadAll();
- }catch(e){toast(e.message)}
-}
-async function showTeam(id){
- const t=teams.find(x=>x.id===id);if(!t)return;
- const {data:members}=await db.from('team_members').select('*,profiles(*)').eq('team_id',id);
- go('teamDetail');
- document.getElementById('teamDetailContent').innerHTML=`<div class="profile-banner" style="${t.cover_url?`background-image:url('${esc(t.cover_url)}')`:''}"></div><div class="form-box"><div class="team-heading">${t.logo_url?`<img class="team-logo" src="${esc(t.logo_url)}">`:''}<div><span class="tag">${esc(t.tag||'TEAM')}</span><h1 class="page-title">${esc(t.name)}</h1></div></div><p>${esc(t.description||'')}</p><h2 class="section-head">KADRO</h2>${(members||[]).map(m=>`<p>${esc(m.profiles?.nickname||m.profiles?.username||'Oyuncu')} — ${esc(m.role||'Oyuncu')}</p>`).join('')||'<p class="muted">Henüz kadro bilgisi yok.</p>'}</div>`;
-}
-function renderPlayers(){
- const q=(document.getElementById('playerSearch')?.value||'').toLowerCase();
- const filtered=players.filter(p=>(p.nickname||'').toLowerCase().includes(q)||(p.game_id||'').toLowerCase().includes(q)||(p.username||'').toLowerCase().includes(q));
- document.getElementById('playerList').innerHTML=filtered.map(p=>`<article class="card"><div class="card-body"><div class="team-heading"><img class="team-logo" style="border-radius:50%" src="${esc(p.avatar_url||'https://placehold.co/100x100/202831/ffffff?text=U')}"><div><h3>${esc(p.nickname||p.username||'Oyuncu')}</h3><span class="tag">${esc(p.platform||'Platform belirtilmemiş')}</span></div></div><p>PUBG ID: ${esc(p.game_id||'Belirtilmemiş')}</p><p>${esc(p.bio||'Henüz profil açıklaması eklenmemiş.')}</p><p class="small muted">${esc(p.preferred_role||'Rol belirtilmemiş')} · ${esc(p.favorite_weapon||'Favori silah belirtilmemiş')}</p></div></article>`).join('')||'<div class="empty">Henüz oyuncu bulunamadı.</div>';
-}
-function postCard(p){
- const author=players.find(x=>x.id===p.author_id)||{};
- const label=p.post_type==='player_searching'?'TAKIM ARIYOR':p.post_type==='team_searching'?'OYUNCU ARIYOR':'TOPLULUK';
- return `<article class="post"><div class="post-top"><img src="${esc(author.avatar_url||'https://placehold.co/80x80/202831/ffffff?text=U')}"><div><strong>${esc(author.nickname||author.username||'Oyuncu')}</strong><div class="small muted">${label} · ${new Date(p.created_at).toLocaleDateString('tr-TR')}</div></div></div>${p.title?`<h3>${esc(p.title)}</h3>`:''}<div class="post-content">${esc(p.content)}</div>${p.image_url?`<img class="post-image" src="${esc(p.image_url)}">`:''}<div class="small muted" style="margin-top:12px">${esc(author.platform||p.platform||'')}</div>${currentUser&&currentUser.id===p.author_id?`<button class="btn danger" style="margin-top:12px" onclick="deletePost('${p.id}')">Gönderiyi sil</button>`:''}</article>`;
-}
-function renderCommunity(){document.getElementById('communityFeed').innerHTML=posts.map(postCard).join('')||'<div class="empty">İlk paylaşımı sen yap!</div>'}
-async function createPost(){
- if(!currentUser)return openAuth('login');
- const content=document.getElementById('postContent').value.trim();if(!content)return toast('Paylaşım içeriği gerekli.');
- try{
-  const file=document.getElementById('postImage').files[0];const image_url=file?await uploadFile(file,'posts'):null;
-  const {error}=await db.from('community_posts').insert({author_id:currentUser.id,post_type:document.getElementById('postType').value,title:document.getElementById('postTitle').value,content,image_url,platform:currentProfile?.platform||''});
-  if(error)throw error;
-  document.getElementById('postContent').value='';document.getElementById('postTitle').value='';document.getElementById('postImage').value='';
-  toast('Paylaşımın yayınlandı.');await loadAll();
- }catch(e){toast(e.message)}
-}
-async function deletePost(id){
- if(!confirm('Bu paylaşımı silmek istiyor musun?'))return;
- const {error}=await db.from('community_posts').delete().eq('id',id);
- if(error)return toast(error.message);toast('Paylaşım silindi.');await loadAll();
-}
-function openMarketPost(type){
- if(!currentUser)return openAuth('login');
- go('community');document.getElementById('postType').value=type;
- document.getElementById('postContent').focus();
-}
-function renderMarket(){
- const p=posts.filter(x=>x.post_type==='player_searching');
- const t=posts.filter(x=>x.post_type==='team_searching');
- document.getElementById('marketPlayers').innerHTML=p.map(postCard).join('')||'<div class="empty">Şu anda takım arayan oyuncu ilanı yok.</div>';
- document.getElementById('marketTeams').innerHTML=t.map(postCard).join('')||'<div class="empty">Şu anda oyuncu arayan takım ilanı yok.</div>';
+function renderListings(){
+ const type=document.getElementById('listingType')?.value||'',q=(document.getElementById('listingSearch')?.value||'').toLowerCase();
+ const arr=db.listings.filter(l=>(!type||l.type===type)&&(l.title.toLowerCase().includes(q)||l.desc.toLowerCase().includes(q)));
+ document.getElementById('listingsGrid').innerHTML=arr.length?arr.map(l=>`<div class="card"><div class="card-body"><div class="tag">${safe(l.type)}</div><h3>${safe(l.title)}</h3><div class="meta"><span class="pill">${safe(l.platform)}</span><span class="pill">${safe(l.date)}</span></div><p>${safe(l.desc)}</p><p>İlan sahibi: <b>${safe(l.owner)}</b></p></div></div>`).join(''):'<div class="empty">Aramana uygun ilan bulunamadı.</div>';
 }
 function renderTournaments(){
- document.getElementById('tournamentList').innerHTML=tournaments.map(t=>`<article class="card"><div class="card-body"><span class="tag">${esc(t.status||'Turnuva')}</span><h3>${esc(t.title)}</h3><p>${esc(t.description||'Turnuva açıklaması henüz eklenmedi.')}</p><p class="small muted">${esc(t.platform||'Platform')} · ${esc(t.game_mode||'Oyun modu belirtilmedi')}</p><p class="small muted">${t.start_at?new Date(t.start_at).toLocaleString('tr-TR'):'Tarih açıklanmadı'}</p><p>${t.prize?`Ödül: ${esc(t.prize)}`:''}</p></div></article>`).join('')||'<div class="empty">Henüz turnuva bulunmuyor.</div>';
+ document.getElementById('tournamentsGrid').innerHTML=db.tournaments.length?db.tournaments.map(t=>`<div class="card"><div class="card-top">DROPZONE CUP</div><div class="card-body"><div class="tag">${safe(t.status)}</div><h3>${safe(t.name)}</h3><div class="meta"><span class="pill">${safe(t.format)}</span><span class="pill">${safe(t.date)}</span></div><p>${safe(t.desc)}</p></div></div>`).join(''):'<div class="empty">Henüz turnuva yok.</div>';
 }
-function renderTournamentAdmin(){
- const el=document.getElementById('tournamentAdmin');if(!isAdmin){el.innerHTML='';return}
- el.innerHTML=`<div class="form-box"><h3>YENİ TURNUVA OLUŞTUR</h3><div class="form-group"><label>Turnuva adı</label><input class="field" id="tourTitle"></div><div class="form-group"><label>Açıklama</label><textarea class="field" id="tourDescription"></textarea></div><div class="form-grid"><div class="form-group"><label>Platform</label><select class="field" id="tourPlatform"><option>Xbox</option><option>PlayStation</option><option>Xbox / PlayStation</option></select></div><div class="form-group"><label>Oyun modu</label><select class="field" id="tourMode"><option>Squad TPP</option><option>Duo TPP</option><option>Solo TPP</option><option>Squad FPP</option></select></div><div class="form-group"><label>Maksimum takım</label><input class="field" id="tourMax" type="number" value="16"></div><div class="form-group"><label>Başlangıç tarihi</label><input class="field" id="tourDate" type="datetime-local"></div></div><div class="form-group"><label>Ödül</label><input class="field" id="tourPrize"></div><div class="form-group"><label>Kurallar</label><textarea class="field" id="tourRules"></textarea></div><button class="btn primary" onclick="createTournament()">Turnuva oluştur</button></div>`;
+function renderNews(){
+ document.getElementById('newsGrid').innerHTML=db.news.length?db.news.map(n=>`<div class="card"><div class="news-cover">DROPZONE NEWS</div><div class="card-body"><div class="tag">${safe(n.category)} · ${safe(n.date)}</div><h3>${safe(n.title)}</h3><p>${safe(n.body)}</p></div></div>`).join(''):'<div class="empty">Henüz haber yayınlanmamış.</div>';
+ document.getElementById('homeNews').innerHTML=db.news.slice(0,3).map(n=>`<div class="card"><div class="card-body"><div class="tag">${safe(n.category)}</div><h3>${safe(n.title)}</h3><p>${safe(n.body)}</p></div></div>`).join('')||'<div class="empty">Henüz haber yok.</div>';
 }
-async function createTournament(){
- try{
-  const title=document.getElementById('tourTitle').value.trim();if(!title)return toast('Turnuva adı gerekli.');
-  const date=document.getElementById('tourDate').value;
-  const {error}=await db.from('tournaments').insert({title,description:document.getElementById('tourDescription').value,platform:document.getElementById('tourPlatform').value,game_mode:document.getElementById('tourMode').value,max_teams:Number(document.getElementById('tourMax').value)||16,start_at:date?new Date(date).toISOString():null,prize:document.getElementById('tourPrize').value,rules:document.getElementById('tourRules').value,status:'open'});
-  if(error)throw error;toast('Turnuva oluşturuldu.');await loadAll();
- }catch(e){toast(e.message)}
+function renderProfile(){
+ const box=document.getElementById('profileBox');
+ if(!currentUser){box.innerHTML='<p>Profilini görmek için giriş yapmalısın.</p><button class="btn" onclick="openModal(\'authModal\')">GİRİŞ YAP</button>';return}
+ box.innerHTML=`<h2>${safe(currentUser.name)}</h2><p style="color:var(--muted)">${safe(currentUser.email)} · ${safe(currentUser.platform)}</p><label>KULLANICI ADI</label><input class="field" id="editName" value="${safe(currentUser.name)}" style="width:100%"><label>PLATFORM</label><select class="field" id="editPlatform" style="width:100%"><option ${currentUser.platform==='Xbox'?'selected':''}>Xbox</option><option ${currentUser.platform==='PlayStation'?'selected':''}>PlayStation</option></select><label>HAKKINDA</label><textarea class="field" id="editBio" style="width:100%">${safe(currentUser.bio||'')}</textarea><button class="btn" onclick="saveProfile()">PROFİLİ KAYDET</button> <button class="btn secondary" onclick="showPage('admin')">YÖNETİM PANELİ DEMO</button> <button class="btn secondary" onclick="logout()">ÇIKIŞ YAP</button>`;
 }
-async function renderProfile(){
- const el=document.getElementById('profileContent');
- if(!currentUser){el.innerHTML='<div class="empty">Profilini görüntülemek için giriş yapmalısın.<br><br><button class="btn primary" onclick="openAuth(\\'login\\')">Giriş yap</button></div>';return}
- if(!currentProfile){el.innerHTML='<div class="empty">Profil bilgileri yükleniyor...</div>';return}
- const p=currentProfile;
- el.innerHTML=`<div class="profile-banner" style="${p.cover_url?`background-image:url('${esc(p.cover_url)}')`:''}"></div>
- <div class="profile-main"><img class="profile-avatar" src="${esc(p.avatar_url||'https://placehold.co/150x150/202831/ffffff?text=U')}"><div><div class="profile-name">${esc(p.nickname||p.username||'Oyuncu')}</div><span class="tag">${esc(p.platform||'Platform')}</span></div></div>
- <div class="profile-info"><div class="info-box"><span>PUBG ID</span><strong>${esc(p.game_id||'—')}</strong></div><div class="info-box"><span>Favori silah</span><strong>${esc(p.favorite_weapon||'—')}</strong></div><div class="info-box"><span>Oyun rolü</span><strong>${esc(p.preferred_role||'—')}</strong></div></div>
- <div class="form-box"><h2>PROFİLİNİ DÜZENLE</h2>
- <div class="form-grid"><div class="form-group"><label>Takma ad</label><input class="field" id="editNickname" value="${esc(p.nickname||'')}"></div><div class="form-group"><label>PUBG ID</label><input class="field" id="editGameId" value="${esc(p.game_id||'')}"></div>
- <div class="form-group"><label>Platform</label><select class="field" id="editPlatform"><option ${p.platform==='Xbox'?'selected':''}>Xbox</option><option ${p.platform==='PlayStation'?'selected':''}>PlayStation</option></select></div>
- <div class="form-group"><label>Favori silah</label><input class="field" id="editWeapon" value="${esc(p.favorite_weapon||'')}" placeholder="Beryl M762, AUG..."></div>
- <div class="form-group"><label>Oyun rolü</label><input class="field" id="editRole" value="${esc(p.preferred_role||'')}" placeholder="IGL, Fragger, Support..."></div>
- <div class="form-group"><label>Oyun tarzı</label><input class="field" id="editStyle" value="${esc(p.play_style||'')}" placeholder="Agresif, taktiksel..."></div></div>
- <div class="form-group"><label>Biyografi</label><textarea class="field" id="editBio">${esc(p.bio||'')}</textarea></div>
- <div class="form-grid"><div class="form-group"><label>Profil fotoğrafı</label><input class="field" id="editAvatar" type="file" accept="image/*"></div><div class="form-group"><label>Kapak fotoğrafı</label><input class="field" id="editCover" type="file" accept="image/*"></div></div>
- <button class="btn primary" onclick="saveProfile()">Profili kaydet</button></div>`;
+function saveProfile(){
+ const name=document.getElementById('editName').value.trim();if(!name)return alert('Kullanıcı adı boş olamaz.');
+ const old=currentUser.name;currentUser.name=name;currentUser.platform=document.getElementById('editPlatform').value;currentUser.bio=document.getElementById('editBio').value;
+ db.users=db.users.map(u=>u.email===currentUser.email?currentUser:u);
+ db.teams.forEach(t=>{if(t.owner===old)t.owner=name;t.members=t.members.map(m=>m===old?name:m)});
+ db.listings.forEach(l=>{if(l.owner===old)l.owner=name});
+ sessionStorage.setItem('dz_user',JSON.stringify(currentUser));save();renderProfile();updateAccount();
 }
-async function saveProfile(){
- try{
-  const avatarFile=document.getElementById('editAvatar').files[0],coverFile=document.getElementById('editCover').files[0];
-  const avatar_url=avatarFile?await uploadFile(avatarFile,'avatars'):currentProfile.avatar_url;
-  const cover_url=coverFile?await uploadFile(coverFile,'covers'):currentProfile.cover_url;
-  const updates={nickname:document.getElementById('editNickname').value,game_id:document.getElementById('editGameId').value,platform:document.getElementById('editPlatform').value,favorite_weapon:document.getElementById('editWeapon').value,preferred_role:document.getElementById('editRole').value,play_style:document.getElementById('editStyle').value,bio:document.getElementById('editBio').value,avatar_url,cover_url};
-  const {error}=await db.from('profiles').update(updates).eq('id',currentUser.id);
-  if(error)throw error;toast('Profil güncellendi.');await loadAll();go('profile');
- }catch(e){toast(e.message)}
+function renderAdmin(){
+ document.getElementById('adminSummary').innerHTML=[['OYUNCULAR',db.users.length],['TAKIMLAR',db.teams.length],['İLANLAR',db.listings.length],['TURNUVALAR',db.tournaments.length]].map(x=>`<div class="card"><div class="card-body"><div class="tag">${x[0]}</div><h2 style="font:800 36px 'Barlow Condensed';color:var(--gold)">${x[1]}</h2></div></div>`).join('');
+ document.getElementById('adminListings').innerHTML=db.listings.map(l=>`<div class="notice"><b>${safe(l.title)}</b> — ${safe(l.owner)} <button class="btn secondary" style="float:right;padding:6px 9px" onclick="deleteListing('${encodeURIComponent(l.title)}')">SİL</button></div>`).join('')||'<div class="empty">Henüz ilan yok.</div>';
 }
-db.auth.onAuthStateChange(()=>{setTimeout(()=>loadAll(),0)});
-loadAll();
+function deleteListing(title){const decoded=decodeURIComponent(title);db.listings=db.listings.filter(l=>l.title!==decoded);save()}
+function resetDemo(){if(confirm('Bu tarayıcıdaki demo verileri silinsin mi?')){localStorage.removeItem(KEY);db={users:[],teams:[],listings:[],tournaments:[],news:[]};save()}}
+function renderAll(){
+ document.getElementById('playerCount').textContent=db.users.length;
+ document.getElementById('teamCount').textContent=db.teams.length;
+ document.getElementById('listingCount').textContent=db.listings.length;
+ document.getElementById('tournamentCount').textContent=db.tournaments.length;
+ renderPlayers();renderTeams();renderListings();renderTournaments();renderNews();renderAdmin();
+}
+updateAccount();renderAll();
 </script>
 </body>
 </html>
